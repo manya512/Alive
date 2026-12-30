@@ -34,6 +34,12 @@ p{color:var(--soft)}section{display:none}section.show{display:block}
 .pet{width:100%;background:var(--card);border-radius:1rem;margin-top:.8rem;display:block;cursor:pointer}
 .tail{transform-origin:118px 108px;animation:sway 3s ease-in-out infinite alternate}@keyframes sway{to{transform:rotate(14deg)}}
 .hop{animation:hop .5s}@keyframes hop{50%{transform:translateY(-6px)}}@media (prefers-reduced-motion:reduce){.tail,.hop{animation:none}}
+.reflect label{display:block;margin:.6rem 0 .2rem;font-size:.9rem;color:var(--soft)}
+.reflect textarea{resize:vertical;min-height:4rem}
+.reflect .add{flex-wrap:wrap;align-items:center}
+#rstatus{color:var(--soft);font-size:.85rem}
+.note{font-size:.9rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:.55rem .8rem;margin:.4rem 0;text-align:center}
+.note:empty{display:none}
 </style></head><body>
 <div id="gate" style="max-width:30rem;margin:auto;padding:4rem 1rem;text-align:center"><h1>Rainy day planner</h1><p id="msg">Loading…</p><button id="in" hidden>Sign in with Google</button></div>
 <main hidden>
@@ -60,6 +66,15 @@ p{color:var(--soft)}section{display:none}section.show{display:block}
 <section id="track"><h2>Little habits</h2><p>Tap the days you showed up this week.</p><div id="habits"></div><h2>Today’s weather inside</h2>
 <select id="mood" aria-label="Today’s mood"><option value="">Pick one</option><option>☀️ Sunny</option><option>⛅ Okay</option><option>🌧️ Rainy</option><option>⛈️ Stormy</option></select></section>
 <section id="mem"><h2>Someday list</h2><div data-list="bucket" data-hint="A place, a book, a dream"></div><h2>Keepsakes</h2><p>Moments worth holding on to.</p><div data-list="keep" data-hint="Something that happened"></div>
+<h2>Monthly reflection</h2>
+<div class="reflect">
+<select id="rmonth" aria-label="Reflection month"></select>
+<label for="rwell">What went well</label><textarea id="rwell" rows="3" placeholder="Small wins, soft moments…"></textarea>
+<label for="rhard">What was hard</label><textarea id="rhard" rows="3" placeholder="What weighed on you…"></textarea>
+<label for="rnext">One thing to try next month</label><textarea id="rnext" rows="2" placeholder="A gentle nudge for next month…"></textarea>
+<div class="add"><button id="rsave">Save reflection</button><span id="rstatus" role="status"></span></div>
+<p id="rnote" class="note" aria-live="polite"></p>
+</div>
 <h2>Backup</h2><div class="add"><button id="exp">Export backup</button><button id="out">Sign out</button></div>
 <label>Import a backup (replaces entries for the years in the file)<input type="file" id="imp" accept=".json"></label></section>
 </main>
@@ -144,7 +159,7 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
 $("#yr").textContent=year;
 for(let y=2027;y<=thisYear+1;y++)$("#year").add(new Option(y+" planner",y,false,y===year));
 $("#year").onchange=e=>location.search="?y="+e.target.value;
-function render(){lists();cal();exams();study();pet();$("#word").value=D.word;$("#mood").value=D.mood[key(now)]||""}
+function render(){lists();cal();exams();study();pet();reflect();$("#word").value=D.word;$("#mood").value=D.mood[key(now)]||""}
 const show=on=>{$("main").hidden=$("nav").hidden=!on;$("#gate").hidden=on};
 let stops=[];
 auth.onAuthStateChanged(user=>{
@@ -208,6 +223,55 @@ $("#exadd").onclick=()=>{
   if(!t||!d)return;
   (C.exams??=[]).push({t,d});$("#exname").value=$("#exdate").value="";save();exams();
 };
+const catNotes=[
+  "Thanks for sitting with your month.",
+  "Every small step counted, even the quiet ones.",
+  "I kept your words safe beside the rainy window.",
+  "Rest easy tonight. Next month can be gentle too.",
+  "Hard days don’t erase how far you came."
+];
+let rMonth=String(now.getMonth()+1),rDirty=false,rFocus=false,petNote="";
+const rFields=["#rwell","#rhard","#rnext"].map(s=>$(s));
+for(let m=1;m<=12;m++){
+  const label=new Date(year,m-1,1).toLocaleString("en",{month:"long"})+" "+year;
+  $("#rmonth").add(new Option(label,String(m),false,String(m)===rMonth));
+}
+function reflect(force){
+  if(!force&&(rDirty||rFocus))return;
+  const r=(D.reflections||{})[rMonth]||{};
+  const vals=[r.well||"",r.hard||"",r.next||""];
+  const changed=rFields.some((f,i)=>f.value!==vals[i]);
+  rFields.forEach((f,i)=>{f.value=vals[i]});
+  rDirty=false;
+  if(force||changed)$("#rstatus").textContent="";
+}
+rFields.forEach(f=>{
+  f.addEventListener("focus",()=>{rFocus=true});
+  f.addEventListener("blur",()=>{setTimeout(()=>{rFocus=rFields.includes(document.activeElement)},0)});
+  f.addEventListener("input",()=>{rDirty=true;$("#rstatus").textContent="Unsaved changes"});
+});
+$("#rmonth").onchange=e=>{
+  if(rDirty&&!confirm("Discard unsaved changes for this month?")){e.target.value=rMonth;return}
+  rMonth=e.target.value;$("#rnote").textContent="";reflect(true);
+};
+$("#rsave").onclick=()=>{
+  const well=$("#rwell").value.trim(),hard=$("#rhard").value.trim(),next=$("#rnext").value.trim();
+  $("#rwell").value=well;$("#rhard").value=hard;$("#rnext").value=next;
+  D.reflections??={};
+  if(well||hard||next){
+    D.reflections[rMonth]={well,hard,next};
+    petNote=catNotes[(Number(rMonth)+Object.keys(D.reflections).length)%catNotes.length];
+    $("#rnote").textContent="🐱 "+petNote;
+    $("#rstatus").textContent="Saved";
+  }else{
+    delete D.reflections[rMonth];
+    petNote="";
+    $("#rnote").textContent="🐱 I cleared that page for you.";
+    $("#rstatus").textContent="Cleared";
+  }
+  rDirty=false;
+  save();
+};
 function pet(){
   const L=D.lists;
   const ticks=[...(L.today||[]),...(L.bucket||[]),...(L.keep||[]),...Object.values(C.events).flat()].filter(x=>x.c).length;
@@ -216,7 +280,8 @@ function pet(){
   const pts=ticks+habits+studied,n=Math.min(12,Math.floor(pts/3));
   const spots=[195,215,235,255,275,205,225,245,265,80,285,185];
   $("#flowers").innerHTML=spots.slice(0,n).map((x,i)=>{const y=104+(i%3)*7;return `<path d="M${x} 127V${y}" stroke="#6f8f7d" stroke-width="3"/><circle cx="${x}" cy="${y}" r="7" fill="${["#dcc0cb","#b9c8da","#c9b8e0"][i%3]}"/><circle cx="${x}" cy="${y}" r="2.5" fill="#f2d58a"/>`}).join("");
-  $("#petsay").textContent=n>=12?"Your garden is in full bloom · "+pts+" drops":pts+" drops · "+(3-pts%3)+" more to grow a flower";
+  const base=n>=12?"Your garden is in full bloom · "+pts+" drops":pts+" drops · "+(3-pts%3)+" more to grow a flower";
+  $("#petsay").textContent=petNote?petNote+" · "+base:base;
 }
 $("#pet").onclick=()=>{const c=$("#cat");c.classList.remove("hop");c.getBoundingClientRect();c.classList.add("hop")};
 </script></body></html>
