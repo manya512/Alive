@@ -31,6 +31,9 @@ button{font:700 1rem Nunito,sans-serif;color:var(--ink);background:var(--pink);b
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:.4rem .2rem calc(.4rem + env(safe-area-inset-bottom,0px))}
 nav button{background:none;flex:1;max-width:6rem;font-size:.85rem;padding:.6rem 0}nav button[aria-current=true]{background:var(--blue)}
 p{color:var(--soft)}section{display:none}section.show{display:block}
+.pet{width:100%;background:var(--card);border-radius:1rem;margin-top:.8rem;display:block;cursor:pointer}
+.tail{transform-origin:118px 108px;animation:sway 3s ease-in-out infinite alternate}@keyframes sway{to{transform:rotate(14deg)}}
+.hop{animation:hop .5s}@keyframes hop{50%{transform:translateY(-6px)}}@media (prefers-reduced-motion:reduce){.tail,.hop{animation:none}}
 </style></head><body>
 <div id="gate" style="max-width:30rem;margin:auto;padding:4rem 1rem;text-align:center"><h1>Rainy day planner</h1><p id="msg">Loading…</p><button id="in" hidden>Sign in with Google</button></div>
 <main hidden>
@@ -38,6 +41,13 @@ p{color:var(--soft)}section{display:none}section.show{display:block}
 <select id="year" aria-label="Planner year" style="margin-bottom:.8rem"></select>
 <div class="window"><h1 id="yr"></h1><input id="word" aria-label="Your word for the year" placeholder="your word"></div>
 <p id="count" style="text-align:center"></p>
+<svg class="pet" id="pet" viewBox="0 0 300 140" role="img" aria-label="Your cat in its garden">
+<circle cx="45" cy="62" r="34" fill="#f2d58a" opacity=".25"/><path d="M45 20v24" stroke="#8d86a6" stroke-width="3"/><rect x="33" y="44" width="24" height="32" rx="8" fill="#f2d58a" stroke="#8d86a6" stroke-width="3"/>
+<ellipse cx="150" cy="128" rx="140" ry="10" fill="#8fa89a" opacity=".6"/><g id="flowers"></g>
+<g id="cat" stroke="#6c6885" stroke-width="3" stroke-linejoin="round" fill="#d9d3e6"><path class="tail" d="M118 112q-32 2-27-28" fill="none" stroke-width="9" stroke-linecap="round"/>
+<ellipse cx="140" cy="102" rx="28" ry="24"/><path d="M116 58l2-30 19 16h8l19-16 2 30q-2 24-25 24t-25-24z"/>
+<path d="M128 60q4 4 8 0M148 60q4 4 8 0M138 68q4 4 8 0" fill="none"/></g></svg>
+<p id="petsay" style="text-align:center"></p>
 <h2>Exam countdown</h2><div id="exams"></div>
 <input id="exname" placeholder="Exam name" aria-label="Exam name"><div class="add"><input type="date" id="exdate" aria-label="Exam date"><button id="exadd">Add</button></div>
 <h2>Study time</h2><p id="clock" style="font:700 2.6rem Gaegu,cursive;text-align:center;margin:0">00:00:00</p>
@@ -66,7 +76,7 @@ const year=+new URLSearchParams(location.search).get("y")||thisYear;
 const blank=()=>({word:"",lists:{},mood:{}});
 let D=blank(),C={events:{}},col;
 const fail=e=>alert("Couldn’t sync: "+e.message);
-const save=()=>{col.doc(String(year)).set(D).catch(fail);col.doc("calendar").set(C).catch(fail)};
+const save=()=>{pet();col.doc(String(year)).set(D).catch(fail);col.doc("calendar").set(C).catch(fail)};
 const key=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
 const el=(t,p={})=>Object.assign(document.createElement(t),p);
 const monday=new Date();monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
@@ -134,7 +144,7 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
 $("#yr").textContent=year;
 for(let y=2027;y<=thisYear+1;y++)$("#year").add(new Option(y+" planner",y,false,y===year));
 $("#year").onchange=e=>location.search="?y="+e.target.value;
-function render(){lists();cal();exams();study();$("#word").value=D.word;$("#mood").value=D.mood[key(now)]||""}
+function render(){lists();cal();exams();study();pet();$("#word").value=D.word;$("#mood").value=D.mood[key(now)]||""}
 const show=on=>{$("main").hidden=$("nav").hidden=!on;$("#gate").hidden=on};
 let stops=[];
 auth.onAuthStateChanged(user=>{
@@ -198,4 +208,15 @@ $("#exadd").onclick=()=>{
   if(!t||!d)return;
   (C.exams??=[]).push({t,d});$("#exname").value=$("#exdate").value="";save();exams();
 };
+function pet(){
+  const L=D.lists;
+  const ticks=[...(L.today||[]),...(L.bucket||[]),...(L.keep||[]),...Object.values(C.events).flat()].filter(x=>x.c).length;
+  const habits=(L.habits||[]).reduce((t,x)=>t+Object.values(x.d||{}).filter(Boolean).length,0);
+  const studied=Math.floor(Object.values(D.study||{}).reduce((a,b)=>a+b,0)/1500);
+  const pts=ticks+habits+studied,n=Math.min(12,Math.floor(pts/3));
+  const spots=[195,215,235,255,275,205,225,245,265,80,285,185];
+  $("#flowers").innerHTML=spots.slice(0,n).map((x,i)=>{const y=104+(i%3)*7;return `<path d="M${x} 127V${y}" stroke="#6f8f7d" stroke-width="3"/><circle cx="${x}" cy="${y}" r="7" fill="${["#dcc0cb","#b9c8da","#c9b8e0"][i%3]}"/><circle cx="${x}" cy="${y}" r="2.5" fill="#f2d58a"/>`}).join("");
+  $("#petsay").textContent=n>=12?"Your garden is in full bloom · "+pts+" drops":pts+" drops · "+(3-pts%3)+" more to grow a flower";
+}
+$("#pet").onclick=()=>{const c=$("#cat");c.classList.remove("hop");c.getBoundingClientRect();c.classList.add("hop")};
 </script></body></html>
