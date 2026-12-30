@@ -90,12 +90,24 @@ nav button svg{width:21px;height:21px;stroke:currentColor;stroke-width:2;stroke-
 nav button:active{transform:translateY(1px) scale(.95);box-shadow:none}
 nav button[aria-current=true]{background:var(--blue);border-color:var(--line);color:var(--ink);box-shadow:0 2px 0 var(--edge);transform:translateY(-2px)}
 /* Garden SVG animations */
-.tail{transform-origin:122px 395px;animation:sway 3s ease-in-out infinite alternate}@keyframes sway{to{transform:rotate(14deg)}}
+.tail{transform-box:view-box;transform-origin:122px 395px;animation:sway 3s ease-in-out infinite alternate}@keyframes sway{to{transform:rotate(14deg)}}
 .pet.sleep .tail{animation-duration:6s}
-.hop{animation:hop .5s cubic-bezier(.34,1.56,.64,1)}@keyframes hop{45%{transform:translateY(-10px) scale(1.03,0.97)}75%{transform:translateY(-2px)}}
+.pet.study .tail{animation-duration:4.6s}
+.cat-body{transform-box:view-box;transform-origin:144px 412px;animation:breathe 4s ease-in-out infinite}
+.pet.sleep .cat-body{animation-duration:5.2s}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.032)}}
+.cat-head{transform-box:view-box;transform-origin:144px 362px;animation:eartwitch 8s ease-in-out infinite}
+.pet.sleep .cat-head,.pet.study .cat-head{animation:none}
+@keyframes eartwitch{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-2.4deg)}92%{transform:rotate(1.2deg)}95%{transform:rotate(0)}}
+.hop{animation:hop .5s cubic-bezier(.34,1.56,.64,1)}@keyframes hop{45%{transform:translateY(-11px) scale(1.03,0.97)}75%{transform:translateY(-2px)}}
 .pet .zzz{display:none}.pet.sleep .zzz{display:inline}
 .pet .eyes-sleep{display:none}.pet.sleep .eyes-sleep{display:inline}
-.pet .eyes-awake{display:inline}.pet.sleep .eyes-awake{display:none}
+.pet .eyes-read{display:none}.pet.study .eyes-read{display:inline}
+.pet .eyes-awake{display:inline}.pet.sleep .eyes-awake,.pet.study .eyes-awake{display:none}
+.pet .cat-book{display:none}.pet.study .cat-book{display:inline}
+.pet .cat-paws{display:inline}.pet.study .cat-paws{display:none}
+.book-page{transform-box:view-box;transform-origin:144px 384px;animation:flip 4.2s ease-in-out infinite}
+@keyframes flip{0%,72%,100%{transform:scaleX(1)}84%{transform:scaleX(.25)}92%{transform:scaleX(-1)}}
 .pet .zzz text{font:700 18px Gaegu,cursive;fill:var(--moon);opacity:0;animation:zzz 3.6s ease-in-out infinite}
 .pet .zzz text:nth-child(2){animation-delay:1.2s;font-size:14px}
 .pet .zzz text:nth-child(3){animation-delay:2.4s;font-size:11px}
@@ -163,7 +175,7 @@ nav button[aria-current=true]{background:var(--blue);border-color:var(--line);co
   .word-card h1{font-size:1.7rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .tail,.hop,.pet .eyes-awake,.pet .zzz text,.garden-rain line,.lantern-glow,.twinkle,.ripple,.steam,.bounce,.spark{animation:none}
+  .tail,.hop,.cat-body,.cat-head,.book-page,.pet .eyes-awake,.pet .zzz text,.garden-rain line,.lantern-glow,.twinkle,.ripple,.steam,.bounce,.spark{animation:none}
   button,nav button,.gobj,.gobj-halo,.sheet-bg,.sheet-panel,.row input[type=checkbox],.row input[type=checkbox]::before{transition:none}
   .pet .zzz text{opacity:.85}.garden-rain line{opacity:.26}.ripple{opacity:.22}.steam{opacity:.35}.spark{display:none}
   .garden-rain line:nth-child(4n+1){transform:translate(-6px,110px)}
@@ -249,20 +261,44 @@ nav button[aria-current=true]{background:var(--blue);border-color:var(--line);co
 </g>
 <!-- Earned garden flowers -->
 <g id="flowers"></g>
-<!-- Centre Terrace: The Cat -->
-<g id="cat" role="button" tabindex="0" aria-label="Tap your cat" stroke="#625e7a" stroke-width="3.2" stroke-linejoin="round" fill="#dfd9ea">
-<ellipse cx="144" cy="414" rx="34" ry="8" fill="#5e6e67" stroke="none" opacity=".32"/>
-<path class="tail" d="M122 397q-36 3-30-31" fill="none" stroke-width="9.5" stroke-linecap="round"/>
+<!-- Centre Terrace: Bigger Cat -->
+<g transform="translate(144 416) scale(1.26) translate(-144 -416)">
+<g id="cat" role="button" tabindex="0" aria-label="Tap your cat" stroke="#625e7a" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" fill="#dfd9ea">
+<ellipse cx="144" cy="414" rx="35" ry="8" fill="#5e6e67" stroke="none" opacity=".32"/>
+<path class="tail" d="M122 397q-36 3-30-31" fill="none" stroke-width="8.5"/>
+<g class="cat-body">
 <ellipse cx="144" cy="386" rx="32" ry="27"/>
 <ellipse cx="144" cy="393" rx="15" ry="12" fill="#ede8f4" stroke="none"/>
+<g class="cat-paws" fill="#ede8f4">
+<ellipse cx="132" cy="410" rx="8" ry="5.5"/>
+<ellipse cx="156" cy="410" rx="8" ry="5.5"/>
+</g>
+</g>
+<g class="cat-head">
 <path d="M116 339l2-33 21 18h10l21-18 2 33q-2 27-28 27t-28-27z"/>
-<g class="eyes-awake" stroke="none" fill="#625e7a"><circle cx="133" cy="340" r="3"/><circle cx="155" cy="340" r="3"/></g>
+<path d="M122 330l1-15 11 10z" fill="#e5b8c7" stroke="none" opacity=".62"/>
+<path d="M166 330l-1-15-11 10z" fill="#e5b8c7" stroke="none" opacity=".62"/>
+<g class="eyes-awake" stroke="none" fill="#625e7a"><circle cx="133" cy="340" r="3"/><circle cx="155" cy="340" r="3"/><circle cx="134" cy="338.8" r="1" fill="#fff"/><circle cx="156" cy="338.8" r="1" fill="#fff"/></g>
+<g class="eyes-read" stroke="none" fill="#625e7a"><circle cx="133" cy="344" r="2.7"/><circle cx="155" cy="344" r="2.7"/><path d="M129 339q4-2 8 0M151 339q4-2 8 0" fill="none" stroke="#625e7a" stroke-width="1.8"/></g>
 <path class="eyes-sleep" d="M128 342q5 5 10 0M150 342q5 5 10 0" fill="none"/>
 <circle cx="126" cy="347" r="3.4" fill="#e5b8c7" stroke="none" opacity=".68"/>
 <circle cx="162" cy="347" r="3.4" fill="#e5b8c7" stroke="none" opacity=".68"/>
-<path d="M140 349q4 4.5 8 0" fill="none"/>
+<path d="M140 349q4 4 8 0" fill="none"/>
+<path d="M119 346h-8M119 351l-7 2M169 346h8M169 351l7 2" fill="none" stroke-width="1.7" opacity=".55"/>
+<g id="cat-hat"></g>
 </g>
-<g class="zzz" aria-hidden="true"><text x="180" y="328">z</text><text x="194" y="312">z</text><text x="206" y="298">z</text></g>
+<g class="cat-book">
+<path d="M120 377Q132 372 144 378Q156 372 168 377L166 398Q155 393 144 399Q133 393 122 398Z" fill="#b8c9dc"/>
+<path d="M123 375Q134 370 144 376V396Q134 390 124 395Z" fill="#f8f5fb" stroke-width="1.8"/>
+<path d="M165 375Q154 370 144 376V396Q154 390 164 395Z" fill="#f8f5fb" stroke-width="1.8"/>
+<path class="book-page" d="M144 376Q154 371 163 375V394Q154 389 144 395Z" fill="#efeaf6" stroke-width="1.4"/>
+<path d="M128 381h11M128 386h9M149 381h10" stroke="#8a84a3" stroke-width="1.4" opacity=".6"/>
+<ellipse cx="123" cy="390" rx="5.5" ry="4.5" fill="#ede8f4" stroke-width="2.2"/>
+<ellipse cx="165" cy="390" rx="5.5" ry="4.5" fill="#ede8f4" stroke-width="2.2"/>
+</g>
+</g>
+</g>
+<g class="zzz" aria-hidden="true"><text x="190" y="308">z</text><text x="204" y="292">z</text><text x="217" y="278">z</text></g>
 <!-- Tappable: Woven Basket (Today) -->
 <g id="obj-today" class="gobj" role="button" tabindex="0" aria-label="Open Today's list">
 <rect class="gobj-halo" x="226" y="344" width="110" height="106" rx="22"/>
@@ -569,6 +605,7 @@ function study(){
   const log=D.study||{};
   $("#studied").textContent="Today: "+mins(log[key(new Date())]||0)+" · This week: "+mins(week.reduce((t,k)=>t+(log[k]||0),0));
   updateBadges();
+  catMood();
 }
 $("#timer").onclick=()=>{
   if(started){const k=key(new Date(started));D.study??={};D.study[k]=(D.study[k]||0)+Math.floor((Date.now()-started)/1000);started=0;save()}
@@ -816,9 +853,10 @@ function updateBadges(){
   if(bd){const e=dEffective(isoDate(now));bd.classList.toggle("hide",!(e&&e.text&&e.text.trim()))}
 }
 function catMood(){
-  const h=new Date().getHours(),asleep=h>=20||h<6;
+  const reading=!!started,h=new Date().getHours(),asleep=!reading&&(h>=20||h<6);
+  $("#pet").classList.toggle("study",reading);
   $("#pet").classList.toggle("sleep",asleep);
-  $("#pet").setAttribute("aria-label",asleep?"Your cat is sleeping in the rainy garden":"Your cat is awake in the rainy garden");
+  $("#pet").setAttribute("aria-label",reading?"Your cat is reading along while you study":asleep?"Your cat is sleeping in the rainy garden":"Your cat is awake in the rainy garden");
 }
 catMood();setInterval(catMood,60000);
 $("#cat").onclick=()=>{const c=$("#cat");c.classList.remove("hop");c.getBoundingClientRect();c.classList.add("hop")};
