@@ -231,11 +231,11 @@ nav button[aria-current=true]{background:var(--blue);border-color:var(--line);co
 <img src="white-cat.png" alt="" draggable="false">
 <span class="cat-zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></span>
 </div>
-<button class="hotspot" data-action="exams" style="left:12%;top:20%;width:14%;height:9%" aria-label="Open Exam countdown"><span class="sr-only">Exam countdown</span></button>
-<button class="hotspot" data-action="today" style="left:78%;top:24%;width:19%;height:13%" aria-label="Open Today's list"><span class="sr-only">Today's list</span></button>
-<button class="hotspot" data-action="cal" style="left:79%;top:36%;width:16%;height:10%" aria-label="Open Calendar tab"><span class="sr-only">Calendar</span></button>
-<button class="hotspot" data-action="diary" style="left:6%;top:61%;width:22%;height:10%" aria-label="Open Diary tab"><span class="sr-only">Diary</span></button>
-<button class="hotspot" data-action="study" style="left:65%;top:57%;width:33%;height:21%" aria-label="Open Study timer"><span class="sr-only">Study timer</span></button>
+<button type="button" class="hotspot" data-action="exams" style="left:11%;top:19%;width:16%;height:11%" aria-label="Open Exam countdown"><span class="sr-only">Exam countdown</span></button>
+<button type="button" class="hotspot" data-action="today" style="left:77%;top:23%;width:21%;height:15%" aria-label="Open Today's list"><span class="sr-only">Today's list</span></button>
+<button type="button" class="hotspot" data-action="cal" style="left:78%;top:35%;width:18%;height:12%" aria-label="Open Calendar tab"><span class="sr-only">Calendar</span></button>
+<button type="button" class="hotspot" data-action="diary" style="left:5%;top:60%;width:24%;height:12%" aria-label="Open Diary tab"><span class="sr-only">Diary</span></button>
+<button type="button" class="hotspot" data-action="study" style="left:64%;top:56%;width:35%;height:23%" aria-label="Open Study timer"><span class="sr-only">Study timer</span></button>
 </div>
 </div>
 <!-- Design 3: Rainy Garden (swipe left to view) -->
@@ -257,11 +257,15 @@ nav button[aria-current=true]{background:var(--blue);border-color:var(--line);co
 <span class="lantern-spot" style="left:31%;top:30%;width:16%;height:9%" aria-hidden="true"></span>
 <span class="lantern-spot" style="left:78%;top:24%;width:16%;height:9%;animation-delay:-1s" aria-hidden="true"></span>
 <span class="lantern-spot" style="left:13%;top:83%;width:15%;height:8%;animation-delay:-.5s" aria-hidden="true"></span>
-<button class="hotspot" data-action="exams" style="left:56%;top:21%;width:13%;height:14%" aria-label="Open Exam countdown"><span class="sr-only">Exam countdown</span></button>
-<button class="hotspot" data-action="today" style="left:6%;top:45%;width:21%;height:12%" aria-label="Open Today's list"><span class="sr-only">Today's list</span></button>
-<button class="hotspot" data-action="study" style="left:2%;top:67%;width:42%;height:27%;z-index:4" aria-label="Open Study timer"><span class="sr-only">Study timer</span></button>
-<button class="hotspot" data-action="cal" style="left:28%;top:75%;width:12%;height:9%;z-index:5" aria-label="Open Calendar tab"><span class="sr-only">Calendar</span></button>
-<button class="hotspot" data-action="diary" style="left:72%;top:71%;width:22%;height:12%" aria-label="Open Diary tab"><span class="sr-only">Diary</span></button>
+<div class="scene-cat" style="left:39%;top:38%;width:24%" role="button" tabindex="0" aria-label="Tap your cat">
+<img src="white-cat.png" alt="" draggable="false">
+<span class="cat-zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></span>
+</div>
+<button type="button" class="hotspot" data-action="exams" style="left:55%;top:20%;width:15%;height:15%" aria-label="Open Exam countdown"><span class="sr-only">Exam countdown</span></button>
+<button type="button" class="hotspot" data-action="today" style="left:5%;top:44%;width:23%;height:14%" aria-label="Open Today's list"><span class="sr-only">Today's list</span></button>
+<button type="button" class="hotspot" data-action="study" style="left:2%;top:67%;width:42%;height:27%;z-index:4" aria-label="Open Study timer"><span class="sr-only">Study timer</span></button>
+<button type="button" class="hotspot" data-action="cal" style="left:27%;top:74%;width:14%;height:11%;z-index:5" aria-label="Open Calendar tab"><span class="sr-only">Calendar</span></button>
+<button type="button" class="hotspot" data-action="diary" style="left:71%;top:70%;width:24%;height:14%" aria-label="Open Diary tab"><span class="sr-only">Diary</span></button>
 </div>
 </div>
 </div>
@@ -712,7 +716,7 @@ document.querySelectorAll(".hotspot").forEach(h=>h.addEventListener("click",()=>
   setTimeout(()=>{
     if(act==="diary"||act==="cal")switchTab(act);
     else openSheet(act);
-  },140);
+  },90);
 }));
 const track=$("#scene-track"),dots=document.querySelectorAll("#scene-dots button");
 const setDot=i=>dots.forEach((d,n)=>d.setAttribute("aria-current",String(n===i)));
@@ -729,11 +733,16 @@ if(track){
 }
 function catMood(){
   const reading=!!started,h=new Date().getHours(),asleep=!reading&&(h>=20||h<6);
-  $("#cat").classList.toggle("study",reading);
-  $("#cat").classList.toggle("sleep",asleep);
-  $("#cat").setAttribute("aria-label",reading?"Your cat is keeping you company while you study":asleep?"Your cat is sleeping":"Your cat is awake");
+  const label=reading?"Your cat is keeping you company while you study":asleep?"Your cat is sleeping":"Your cat is awake";
+  document.querySelectorAll(".scene-cat").forEach(c=>{
+    c.classList.toggle("study",reading);
+    c.classList.toggle("sleep",asleep);
+    c.setAttribute("aria-label",label);
+  });
 }
 catMood();setInterval(catMood,60000);
-$("#cat").onclick=()=>{const c=$("#cat");c.classList.remove("hop");void c.offsetWidth;c.classList.add("hop")};
-$("#cat").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("#cat").onclick()}};
+document.querySelectorAll(".scene-cat").forEach(c=>{
+  c.onclick=()=>{c.classList.remove("hop");void c.offsetWidth;c.classList.add("hop")};
+  c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();c.onclick()}};
+});
 </script></body></html>
