@@ -29,7 +29,7 @@ button{font:700 1rem Nunito,sans-serif;color:var(--ink);background:var(--pink);b
 .grid button{background:var(--card);padding:.5rem 0;font-weight:400}.grid button.has{background:var(--pink)}.grid button.sel{outline:2px solid var(--ink)}
 .days{display:flex;gap:.3rem}.days button{width:2.1rem;padding:.3rem 0;background:var(--card)}.days button.on{background:var(--blue)}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:.4rem .2rem calc(.4rem + env(safe-area-inset-bottom,0px))}
-nav button{background:none;flex:1;max-width:6rem;font-size:.85rem;padding:.6rem 0}nav button[aria-current=true]{background:var(--blue)}
+nav button{background:none;flex:1;max-width:5rem;font-size:.74rem;padding:.55rem .15rem;white-space:nowrap}nav button[aria-current=true]{background:var(--blue)}
 p{color:var(--soft)}section{display:none}section.show{display:block}
 .pet{width:100%;background:var(--card);border-radius:1rem;margin-top:.8rem;display:block;cursor:pointer}
 .tail{transform-origin:118px 108px;animation:sway 3s ease-in-out infinite alternate}@keyframes sway{to{transform:rotate(14deg)}}
@@ -40,6 +40,16 @@ p{color:var(--soft)}section{display:none}section.show{display:block}
 #rstatus{color:var(--soft);font-size:.85rem}
 .note{font-size:.9rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:.55rem .8rem;margin:.4rem 0;text-align:center}
 .note:empty{display:none}
+.diary-bar{display:flex;gap:.4rem;align-items:center;margin:.5rem 0}
+.diary-bar input[type=date]{flex:1;min-width:0}
+.diary-meta{display:flex;gap:.5rem;align-items:center;justify-content:space-between;min-height:1.8rem;margin:.3rem 0}
+#dstatus{color:var(--soft);font-size:.85rem}
+#dclear{background:none;color:var(--soft);font-size:.85rem;padding:.25rem .5rem}
+#dtext{resize:vertical;min-height:12rem;line-height:1.6}
+.dentry{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:.6rem .75rem;margin:.4rem 0;font-weight:400;cursor:pointer}
+.dentry.sel{outline:2px solid var(--ink)}
+.dentry b{display:block;font-size:.9rem;color:var(--ink)}
+.dentry small{display:block;color:var(--soft);font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style></head><body>
 <div id="gate" style="max-width:30rem;margin:auto;padding:4rem 1rem;text-align:center"><h1>Rainy day planner</h1><p id="msg">Loading…</p><button id="in" hidden>Sign in with Google</button></div>
 <main hidden>
@@ -65,6 +75,13 @@ p{color:var(--soft)}section{display:none}section.show{display:block}
 <div class="grid" id="grid"></div><h2 id="picked"></h2><div id="events"></div></section>
 <section id="track"><h2>Little habits</h2><p>Tap the days you showed up this week.</p><div id="habits"></div><h2>Today’s weather inside</h2>
 <select id="mood" aria-label="Today’s mood"><option value="">Pick one</option><option>☀️ Sunny</option><option>⛅ Okay</option><option>🌧️ Rainy</option><option>⛈️ Stormy</option></select></section>
+<section id="diary">
+<h2>Diary</h2><p>One quiet page a day.</p>
+<div class="diary-bar"><button id="dprev" aria-label="Previous day">‹</button><input type="date" id="ddate" aria-label="Diary date"><button id="dnext" aria-label="Next day">›</button></div>
+<div class="diary-meta"><span id="dstatus" role="status"></span><button id="dclear" hidden>Clear</button></div>
+<textarea id="dtext" rows="10" placeholder="Write freely, even just a line…"></textarea>
+<h2>Past entries</h2><div id="dlist"></div>
+</section>
 <section id="mem"><h2>Someday list</h2><div data-list="bucket" data-hint="A place, a book, a dream"></div><h2>Keepsakes</h2><p>Moments worth holding on to.</p><div data-list="keep" data-hint="Something that happened"></div>
 <h2>Monthly reflection</h2>
 <div class="reflect">
@@ -76,9 +93,9 @@ p{color:var(--soft)}section{display:none}section.show{display:block}
 <p id="rnote" class="note" aria-live="polite"></p>
 </div>
 <h2>Backup</h2><div class="add"><button id="exp">Export backup</button><button id="out">Sign out</button></div>
-<label>Import a backup (replaces entries for the years in the file)<input type="file" id="imp" accept=".json"></label></section>
+<label>Import a backup (replaces entries for the years and diary days in the file)<input type="file" id="imp" accept=".json"></label></section>
 </main>
-<nav hidden><button data-tab="home" aria-current="true">Home</button><button data-tab="goals">Goals</button><button data-tab="cal">Calendar</button><button data-tab="track">Habits</button><button data-tab="mem">Memories</button></nav>
+<nav hidden><button data-tab="home" aria-current="true">Home</button><button data-tab="goals">Goals</button><button data-tab="cal">Calendar</button><button data-tab="track">Habits</button><button data-tab="diary">Diary</button><button data-tab="mem">Memories</button></nav>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -154,6 +171,7 @@ $("#mood").onchange=e=>{D.mood[key(now)]=e.target.value;save()};
 const left=Math.round((new Date(year,0,1)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
 $("#count").textContent=left>0?left+(left===1?" day":" days")+" until a new page":"A new page, one day at a time";
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+  if(dDirty&&$("#dtext").value.trim())saveDiary(true);
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("show",s.id===b.dataset.tab));
   document.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-current",x===b));scrollTo(0,0)});
 $("#yr").textContent=year;
@@ -164,9 +182,11 @@ const show=on=>{$("main").hidden=$("nav").hidden=!on;$("#gate").hidden=on};
 let stops=[];
 auth.onAuthStateChanged(user=>{
   stops.forEach(s=>s());stops=[];show(false);$("#in").hidden=!!user;
+  dReady=false;dCache={};dPending={};dDirty=false;dLoadedUpdated=0;
   $("#msg").textContent=user?"Fetching your pages…":"Sign in to open your planner.";
   if(!user)return;
   col=db.collection("users").doc(user.uid).collection("planner");
+  dcol=db.collection("users").doc(user.uid).collection("diary");
   const ready=new Set();
   stops=[String(year),"calendar"].map(id=>col.doc(id).onSnapshot({includeMetadataChanges:true},s=>{
     if(!s.exists&&s.metadata.fromCache)return;
@@ -176,19 +196,48 @@ auth.onAuthStateChanged(user=>{
     const first=!ready.has(id);ready.add(id);
     if(ready.size===2&&(first||!s.metadata.hasPendingWrites)){render();show(true)}
   },e=>{$("#msg").textContent="Couldn’t load: "+e.message}));
+  stops.push(dcol.onSnapshot({includeMetadataChanges:true},snap=>{
+    if(snap.empty&&snap.metadata.fromCache)return;
+    snap.docs.forEach(doc=>{
+      const id=doc.id;if(!/^\d{4}-\d{2}-\d{2}$/.test(id))return;
+      const data=doc.data()||{};if(typeof data.text!=="string")return;
+      const upd=Number(data.updated)||0;
+      if(dPending[id]){
+        if(snap.metadata.hasPendingWrites||upd<dPending[id].updated)return;
+        delete dPending[id];
+      }
+      if(dCache[id]&&upd<(dCache[id].updated||0))return;
+      if(data.text===""&&dCache[id]?.text&&upd===0)return;
+      dCache[id]={text:data.text,updated:upd};
+    });
+    if(!snap.metadata.fromCache&&snap.docChanges){
+      snap.docChanges().forEach(ch=>{
+        const id=ch.doc.id;
+        if(ch.type==="removed"&&!dPending[id]&&!(dDirty&&dLoadedDay===id))delete dCache[id];
+      });
+    }
+    dReady=true;loadDiaryDay(dDay,true);
+  },()=>{if(dDay===dLoadedDay)dStatus("Couldn’t sync diary")}));
 });
 $("#in").onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>$("#msg").textContent=e.message);
 $("#out").onclick=()=>auth.signOut().then(()=>location.reload());
 $("#exp").onclick=async()=>{
   const all={};(await col.get()).forEach(d=>all[d.id]=d.data());
+  const diary={};(await dcol.get()).forEach(d=>{if(/^\d{4}-\d{2}-\d{2}$/.test(d.id))diary[d.id]=d.data()});
+  if(Object.keys(diary).length)all.diary=diary;
   const a=el("a",{href:URL.createObjectURL(new Blob([JSON.stringify(all,null,2)],{type:"application/json"})),download:"planner-backup-"+key(new Date())+".json"});a.click();
 };
 $("#imp").onchange=async e=>{
   try{const all=JSON.parse(await e.target.files[0].text());
-    const ok=Object.entries(all).filter(([id,v])=>id==="calendar"?v.events:/^\d{4}$/.test(id)&&v.lists);
-    if(!ok.length)throw new Error("not a planner backup");
+    const ok=Object.entries(all).filter(([id,v])=>id==="calendar"?v&&v.events:/^\d{4}$/.test(id)&&v&&v.lists);
+    const dok=all.diary&&typeof all.diary==="object"
+      ?Object.entries(all.diary).filter(([id,v])=>/^\d{4}-\d{2}-\d{2}$/.test(id)&&v&&typeof v.text==="string"):[];
+    if(!ok.length&&!dok.length)throw new Error("not a planner backup");
     if(!confirm("Replace entries with this backup?"))return;
-    await Promise.all(ok.map(([id,v])=>col.doc(id).set(v)));alert("Backup restored");
+    await Promise.all([
+      ...ok.map(([id,v])=>col.doc(id).set(v)),
+      ...dok.map(([id,v])=>dcol.doc(id).set({text:v.text,updated:Number(v.updated)||Date.now()}))
+    ]);alert("Backup restored");
   }catch(err){alert("Import failed: "+err.message)}
   e.target.value="";
 };
@@ -283,5 +332,109 @@ function pet(){
   const base=n>=12?"Your garden is in full bloom · "+pts+" drops":pts+" drops · "+(3-pts%3)+" more to grow a flower";
   $("#petsay").textContent=petNote?petNote+" · "+base:base;
 }
+const isoDate=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const shiftDay=(s,n)=>{const [y,m,d]=s.split("-").map(Number);return isoDate(new Date(y,m-1,d+n))};
+const fmtDay=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("en",{weekday:"short",day:"numeric",month:"short",year:"numeric"})};
+let dcol,dReady=false,dCache={},dPending={},dDay=isoDate(now),dLoadedDay=dDay,dDirty=false,dFocus=false,dTimer=null,dLoadedUpdated=0;
+$("#ddate").value=dDay;
+const dStatus=m=>{$("#dstatus").textContent=m};
+const dEffective=day=>{
+  const p=dPending[day],c=dCache[day];
+  if(p&&(!c||(p.updated||0)>=(c.updated||0)))return p;
+  return c||null;
+};
+const dUpdateClear=()=>{const e=dEffective(dDay);$("#dclear").hidden=!(e&&e.text&&e.text.trim())};
+function diaryList(){
+  const box=$("#dlist");box.textContent="";
+  const keys=[...new Set([...Object.keys(dCache),...Object.keys(dPending)])]
+    .filter(k=>{const e=dEffective(k);return e&&e.text&&e.text.trim()})
+    .sort((a,b)=>b.localeCompare(a));
+  if(!keys.length){box.append(el("p",{textContent:"No past entries yet. Your pages will wait here."}));return}
+  keys.forEach(k=>{
+    const e=dEffective(k),snip=e.text.trim().split(/\r?\n/)[0].slice(0,80);
+    const btn=el("button",{className:"dentry"+(k===dDay?" sel":""),onclick:()=>switchDiaryDay(k)});
+    btn.append(el("b",{textContent:fmtDay(k)}),el("small",{textContent:snip}));
+    box.append(btn);
+  });
+}
+function loadDiaryDay(day,fromSnapshot){
+  if(fromSnapshot){
+    if(!dDirty&&!dFocus&&dLoadedDay===day){
+      const eff=dEffective(day);
+      if(!eff){
+        if($("#dtext").value.trim()!=="")dStatus("Kept local text (remote is empty)");
+        else if($("#dstatus").textContent==="Loading…")dStatus("");
+      }else if((eff.updated||0)>=dLoadedUpdated){
+        if(eff.text===""&&$("#dtext").value.trim()!==""){
+          dStatus("Kept local text (remote is empty)");
+        }else{
+          $("#dtext").value=eff.text;dLoadedUpdated=eff.updated||0;dDirty=false;
+          if($("#dstatus").textContent!=="Saving…")dStatus(eff.text?"Saved":"");
+        }
+      }
+    }
+  }else{
+    dDay=day;dLoadedDay=day;$("#ddate").value=day;
+    const eff=dEffective(day);
+    $("#dtext").value=eff?eff.text:"";
+    dLoadedUpdated=eff?(eff.updated||0):0;
+    dDirty=false;
+    dStatus(eff&&eff.text?"Saved":(dReady?"":"Loading…"));
+  }
+  dUpdateClear();diaryList();
+}
+function saveDiary(){
+  clearTimeout(dTimer);dTimer=null;
+  if(!dcol||!dDirty||dLoadedDay!==dDay)return;
+  const target=dLoadedDay,val=$("#dtext").value,prev=dEffective(target);
+  if(val.trim()===""){
+    if(prev&&prev.text&&prev.text.trim()!==""){
+      dStatus("Empty text won’t overwrite your entry (tap Clear to remove)");
+      return;
+    }
+    dDirty=false;dStatus("");return;
+  }
+  const updated=Math.max(Date.now(),dLoadedUpdated+1,(prev?.updated||0)+1);
+  dPending[target]={text:val,updated};
+  if(dLoadedDay===target)dLoadedUpdated=updated;
+  dDirty=false;dStatus("Saving…");dUpdateClear();diaryList();
+  dcol.doc(target).set({text:val,updated}).then(()=>{
+    if(dPending[target]?.updated===updated){dCache[target]={text:val,updated};delete dPending[target]}
+    if(dDay===target&&!dDirty)dStatus("Saved");
+    dUpdateClear();diaryList();
+  }).catch(e=>{
+    if(dDay===target){dDirty=true;dStatus("Couldn’t save — will retry")}
+    fail(e);
+  });
+}
+function switchDiaryDay(newDay){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(newDay)){$("#ddate").value=dDay;return}
+  if(newDay===dDay)return;
+  if(dDirty){
+    const prev=dEffective(dDay);
+    if($("#dtext").value.trim()===""&&prev&&prev.text&&prev.text.trim()!==""){
+      if(!confirm("Empty text won’t overwrite your saved entry for "+fmtDay(dDay)+". Leave this day?")){$("#ddate").value=dDay;return}
+    }else saveDiary();
+  }
+  loadDiaryDay(newDay,false);
+}
+$("#dtext").addEventListener("focus",()=>{dFocus=true});
+$("#dtext").addEventListener("blur",()=>{dFocus=false;if(dDirty)saveDiary()});
+$("#dtext").addEventListener("input",()=>{
+  dDirty=true;dStatus("Unsaved changes");clearTimeout(dTimer);dTimer=setTimeout(saveDiary,700);
+});
+$("#ddate").onchange=e=>switchDiaryDay(e.target.value);
+$("#dprev").onclick=()=>switchDiaryDay(shiftDay(dDay,-1));
+$("#dnext").onclick=()=>switchDiaryDay(shiftDay(dDay,1));
+$("#dclear").onclick=()=>{
+  if(!dcol)return;
+  const target=dDay;
+  if(!confirm("Delete the diary entry for "+fmtDay(target)+"?"))return;
+  clearTimeout(dTimer);dTimer=null;delete dPending[target];delete dCache[target];
+  $("#dtext").value="";dDirty=false;dLoadedUpdated=0;dStatus("Deleting…");dUpdateClear();diaryList();
+  dcol.doc(target).delete().then(()=>{if(dDay===target)dStatus("Deleted");dUpdateClear();diaryList()}).catch(e=>{if(dDay===target)dStatus("Couldn’t delete");fail(e)});
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&dDirty&&$("#dtext").value.trim())saveDiary()});
+window.addEventListener("beforeunload",()=>{if(dDirty&&$("#dtext").value.trim())saveDiary()});
 $("#pet").onclick=()=>{const c=$("#cat");c.classList.remove("hop");c.getBoundingClientRect();c.classList.add("hop")};
 </script></body></html>
