@@ -38,6 +38,10 @@ p{color:var(--soft)}section{display:none}section.show{display:block}
 <select id="year" aria-label="Planner year" style="margin-bottom:.8rem"></select>
 <div class="window"><h1 id="yr"></h1><input id="word" aria-label="Your word for the year" placeholder="your word"></div>
 <p id="count" style="text-align:center"></p>
+<h2>Exam countdown</h2><div id="exams"></div>
+<input id="exname" placeholder="Exam name" aria-label="Exam name"><div class="add"><input type="date" id="exdate" aria-label="Exam date"><button id="exadd">Add</button></div>
+<h2>Study time</h2><p id="clock" style="font:700 2.6rem Gaegu,cursive;text-align:center;margin:0">00:00:00</p>
+<div class="add" style="justify-content:center"><button id="timer">Start studying</button></div><p id="studied" style="text-align:center"></p>
 <h2>Today, gently</h2><div data-list="today" data-hint="One small thing"></div>
 </section>
 <section id="goals"><h2>Things I’m growing</h2><p>Slide each goal as you move along.</p><div data-list="goals" data-hint="A goal for 2027" data-range></div></section>
@@ -130,7 +134,7 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
 $("#yr").textContent=year;
 for(let y=2027;y<=thisYear+1;y++)$("#year").add(new Option(y+" planner",y,false,y===year));
 $("#year").onchange=e=>location.search="?y="+e.target.value;
-function render(){lists();cal();$("#word").value=D.word;$("#mood").value=D.mood[key(now)]||""}
+function render(){lists();cal();exams();study();$("#word").value=D.word;$("#mood").value=D.mood[key(now)]||""}
 const show=on=>{$("main").hidden=$("nav").hidden=!on;$("#gate").hidden=on};
 let stops=[];
 auth.onAuthStateChanged(user=>{
@@ -162,5 +166,36 @@ $("#imp").onchange=async e=>{
     await Promise.all(ok.map(([id,v])=>col.doc(id).set(v)));alert("Backup restored");
   }catch(err){alert("Import failed: "+err.message)}
   e.target.value="";
+};
+const stored=k=>{try{return +localStorage.getItem(k)||0}catch(e){return 0}};
+let started=stored("studyStart");
+const mins=s=>Math.floor(s/3600)+"h "+Math.floor(s%3600/60)+"m";
+function study(){
+  const s=started?Math.floor((Date.now()-started)/1000):0;
+  $("#clock").textContent=[s/3600,s%3600/60,s%60].map(n=>String(Math.floor(n)).padStart(2,"0")).join(":");
+  $("#timer").textContent=started?"Stop and save":"Start studying";
+  const log=D.study||{};
+  $("#studied").textContent="Today: "+mins(log[key(new Date())]||0)+" · This week: "+mins(week.reduce((t,k)=>t+(log[k]||0),0));
+}
+$("#timer").onclick=()=>{
+  if(started){const k=key(new Date(started));D.study??={};D.study[k]=(D.study[k]||0)+Math.floor((Date.now()-started)/1000);started=0;save()}
+  else started=Date.now();
+  try{localStorage.setItem("studyStart",started)}catch(e){}
+  study();
+};
+setInterval(()=>{if(started)study()},1000);
+function exams(){
+  const box=$("#exams"),now0=new Date();now0.setHours(0,0,0,0);box.textContent="";
+  (C.exams??=[]).sort((a,b)=>a.d.localeCompare(b.d)).forEach((x,i)=>{
+    const n=Math.round((new Date(x.d+"T00:00")-now0)/864e5),row=el("div",{className:"row"});
+    row.append(el("span",{textContent:x.t}),el("b",{textContent:n>1?n+" days":n===1?"Tomorrow":n===0?"Today":"Done"}),
+      el("button",{className:"x",textContent:"✕",ariaLabel:"Remove",onclick:()=>{C.exams.splice(i,1);save();exams()}}));
+    box.append(row);
+  });
+}
+$("#exadd").onclick=()=>{
+  const t=$("#exname").value.trim(),d=$("#exdate").value;
+  if(!t||!d)return;
+  (C.exams??=[]).push({t,d});$("#exname").value=$("#exdate").value="";save();exams();
 };
 </script></body></html>
