@@ -41,19 +41,39 @@ section{display:none}section.show{display:block}
 .home-top select{width:auto;min-width:0;flex:0 0 auto;font-weight:700;padding:.4rem .6rem;border-radius:.9rem;background:var(--card);box-shadow:0 2px 0 var(--edge);font-size:.9rem}
 .count-pill{flex:1;min-width:0;text-align:center;font-size:.82rem;font-weight:700;line-height:1.2;color:var(--soft);background:var(--card);border:2px solid var(--line);border-radius:99px;padding:.38rem .6rem;box-shadow:0 2px 0 var(--edge);margin:0}
 .garden-card{background:var(--card);border:2.5px solid var(--line);border-radius:1.45rem;box-shadow:0 5px 0 var(--edge);padding:.4rem;margin-bottom:.75rem;overflow:hidden}
-.pet{width:100%;display:block;border-radius:1.1rem;overflow:hidden;background:var(--sky1);touch-action:manipulation}
-.gobj{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .16s cubic-bezier(.34,1.56,.64,1)}
-.gobj:hover,.gobj:focus-visible{outline:none;transform:scale(1.045)}
-.gobj:active{transform:scale(.95)}
-.gobj-halo{fill:var(--card);opacity:0;transition:opacity .16s}
-.gobj:hover .gobj-halo,.gobj:focus-visible .gobj-halo{opacity:.18}
-.obj-tag rect{fill:var(--card);stroke:var(--line);stroke-width:1.8}
-.obj-tag text{font:700 11.5px Nunito,sans-serif;fill:var(--ink);text-anchor:middle}
-.obj-badge rect,.obj-badge circle{fill:var(--pink);stroke:var(--card);stroke-width:1.8}
-.obj-badge text{font:700 9.5px Nunito,sans-serif;fill:var(--ink);text-anchor:middle}
-.obj-badge:empty,.obj-badge.hide{display:none}
-.desk-lamp-glow{opacity:.42;transition:opacity .25s}.desk-lamp-glow.on{opacity:.95}
-#cat{cursor:pointer}
+.scene-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:1.1rem}
+.scene-track::-webkit-scrollbar{display:none}
+.scene-slide{flex:0 0 100%;width:100%;scroll-snap-align:start;position:relative;overflow:hidden}
+.scene-stage{position:relative;width:100%;user-select:none}
+.scene-art{display:block;width:100%;height:auto;pointer-events:none}
+.scene-rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.scene-rain line{stroke:#d7e5f7;stroke-width:.42;stroke-linecap:round;opacity:.45;animation:srain 1.7s linear infinite}
+@keyframes srain{0%{transform:translate(8px,-24px);opacity:0}15%{opacity:.46}85%{opacity:.38}100%{transform:translate(-18px,210px);opacity:0}}
+.lantern-spot{position:absolute;border-radius:50%;pointer-events:none;z-index:2;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,229,148,.48) 0%,rgba(255,229,148,.14) 52%,rgba(255,229,148,0) 74%);animation:lflicker 3.2s ease-in-out infinite alternate}
+@keyframes lflicker{0%{opacity:.62;transform:translate(-50%,-50%) scale(.94)}50%{opacity:.95;transform:translate(-50%,-50%) scale(1.05)}100%{opacity:.76;transform:translate(-50%,-50%) scale(.98)}}
+.scene-cat{position:absolute;left:34%;top:72%;width:31%;z-index:3;cursor:pointer;transform-origin:center bottom;filter:drop-shadow(0 5px 5px rgba(32,26,48,.34));animation:cat-idle 4.2s ease-in-out infinite}
+.scene-cat img{display:block;width:100%;height:auto;pointer-events:none}
+.scene-cat.hop{animation:cat-hop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes cat-idle{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-1.5px) scaleY(1.028)}}
+@keyframes cat-hop{45%{transform:translateY(-10px) scale(1.04,.96)}75%{transform:translateY(-2px)}}
+.scene-cat .cat-zzz{display:none;position:absolute;right:4%;top:-14%;font:700 1.05rem Gaegu,cursive;color:#fff6d6;text-shadow:0 1px 3px rgba(30,26,50,.55);pointer-events:none}
+.scene-cat.sleep img{filter:brightness(.92)}
+.scene-cat.sleep .cat-zzz{display:block}
+.scene-cat.sleep .cat-zzz span{display:inline-block;opacity:0;animation:zzz 3.6s ease-in-out infinite}
+.scene-cat.sleep .cat-zzz span:nth-child(2){animation-delay:1.2s;font-size:.85rem}
+.scene-cat.sleep .cat-zzz span:nth-child(3){animation-delay:2.4s;font-size:.7rem}
+.hotspot{position:absolute;z-index:4;background:transparent;border:0;box-shadow:none;padding:0;margin:0;border-radius:1.1rem;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.hotspot:active{transform:none;box-shadow:none}
+.hotspot::after{content:"";position:absolute;inset:-14%;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,240,185,.56) 0%,rgba(255,240,185,.18) 48%,rgba(255,240,185,0) 74%);transition:opacity .22s}
+.hotspot:focus-visible{outline:2px dashed #fff6d6;outline-offset:2px}
+.hotspot.touched::after{opacity:1}
+.hotspot.touched{animation:hs-bounce .36s cubic-bezier(.34,1.56,.64,1)}
+@keyframes hs-bounce{0%{transform:scale(1)}40%{transform:scale(1.08)}75%{transform:scale(.96)}100%{transform:scale(1)}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.scene-dots{display:flex;justify-content:center;gap:.45rem;margin:.48rem 0 .1rem}
+.scene-dots button{width:.52rem;height:.52rem;padding:0;border-radius:99px;border:0;box-shadow:none;background:var(--line);transition:width .2s,background .2s}
+.scene-dots button[aria-current="true"]{width:1.3rem;background:var(--ink)}
+.scene-dots button:active{transform:none;box-shadow:none}
 #petsay{text-align:center;font-size:.86rem;font-weight:700;color:var(--soft);background:var(--card2);border:1.5px solid var(--line);border-radius:.9rem;padding:.38rem .65rem;margin:.42rem .05rem .05rem}
 .word-card{display:flex;align-items:center;gap:.65rem;padding:.55rem .88rem;margin:.7rem 0 0}
 .word-card h1{margin:0;font-size:1.95rem;color:var(--ink);white-space:nowrap}
@@ -175,13 +195,9 @@ nav button[aria-current=true]{background:var(--blue);border-color:var(--line);co
   .word-card h1{font-size:1.7rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .tail,.hop,.cat-body,.cat-head,.book-page,.pet .eyes-awake,.pet .zzz text,.garden-rain line,.lantern-glow,.twinkle,.ripple,.steam,.bounce,.spark{animation:none}
-  button,nav button,.gobj,.gobj-halo,.sheet-bg,.sheet-panel,.row input[type=checkbox],.row input[type=checkbox]::before{transition:none}
-  .pet .zzz text{opacity:.85}.garden-rain line{opacity:.26}.ripple{opacity:.22}.steam{opacity:.35}.spark{display:none}
-  .garden-rain line:nth-child(4n+1){transform:translate(-6px,110px)}
-  .garden-rain line:nth-child(4n+2){transform:translate(-14px,290px)}
-  .garden-rain line:nth-child(4n+3){transform:translate(-22px,450px)}
-  .garden-rain line:nth-child(4n){transform:translate(-30px,590px)}
+  .scene-rain line,.lantern-spot,.scene-cat,.scene-cat.hop,.scene-cat.sleep .cat-zzz span,.hotspot.touched,.bounce,.spark{animation:none}
+  button,nav button,.hotspot::after,.scene-dots button,.sheet-bg,.sheet-panel,.row input[type=checkbox],.row input[type=checkbox]::before{transition:none}
+  .scene-cat.sleep .cat-zzz span{opacity:.85}.scene-rain line{opacity:.25}.spark{display:none}
 }
 </style></head><body>
 <div id="gate" style="max-width:30rem;margin:auto;padding:4rem 1rem;text-align:center"><h1>Rainy day planner</h1><p id="msg">Loading…</p><button id="in" hidden>Sign in with Google</button></div>
@@ -189,204 +205,70 @@ nav button[aria-current=true]{background:var(--blue);border-color:var(--line);co
 <section id="home" class="show">
 <div class="home-top"><select id="year" aria-label="Planner year"></select><p id="count" class="count-pill"></p></div>
 <div class="garden-card">
-<svg class="pet" id="pet" viewBox="0 0 360 710" role="img" aria-label="Your rainy garden world">
-<defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:var(--sky1)"/><stop offset="100%" style="stop-color:var(--sky2)"/></linearGradient>
-<radialGradient id="lglow" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:var(--glow);stop-opacity:.6"/><stop offset="55%" style="stop-color:var(--glow);stop-opacity:.2"/><stop offset="100%" style="stop-color:var(--glow);stop-opacity:0"/></radialGradient>
-<radialGradient id="dglow" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:var(--glow);stop-opacity:.58"/><stop offset="65%" style="stop-color:var(--glow);stop-opacity:.14"/><stop offset="100%" style="stop-color:var(--glow);stop-opacity:0"/></radialGradient>
-</defs>
-<!-- Sky & distant hills -->
-<rect width="360" height="230" fill="url(#sky)"/>
-<g aria-hidden="true" style="fill:var(--star)">
-<circle class="twinkle" cx="44" cy="34" r="1.7"/><circle class="twinkle" cx="116" cy="24" r="1.4"/>
-<circle class="twinkle" cx="182" cy="52" r="1.3"/><circle class="twinkle" cx="236" cy="26" r="1.8"/>
-<circle class="twinkle" cx="326" cy="48" r="1.5"/><circle class="twinkle" cx="76" cy="84" r="1.2"/>
-</g>
-<path d="M294 28a20 20 0 1 0 18 29 16 16 0 0 1-18-29z" style="fill:var(--moon)" opacity=".92"/>
-<ellipse cx="90" cy="64" rx="44" ry="13" style="fill:var(--card)" opacity=".15"/>
-<ellipse cx="268" cy="88" rx="48" ry="14" style="fill:var(--card)" opacity=".12"/>
-<path d="M0 156Q68 118 148 144T300 134Q335 126 360 144V260H0Z" style="fill:var(--hill1)" opacity=".88"/>
-<!-- Soft pine silhouettes -->
-<g aria-hidden="true" style="fill:var(--hill2)" opacity=".65">
-<path d="M28 158L40 120L52 158Z"/><path d="M52 162L61 132L70 162Z"/>
-<path d="M300 150L314 108L328 150Z"/><path d="M326 156L336 124L346 156Z"/>
-</g>
-<path d="M0 176Q102 142 204 168T360 158V710H0Z" style="fill:var(--grass)"/>
-<!-- Rolling terrace shadows -->
-<path d="M0 296Q110 270 218 292T360 282V710H0Z" style="fill:var(--hill1)" opacity=".28"/>
-<path d="M0 462Q128 438 242 462T360 448V710H0Z" style="fill:var(--hill2)" opacity=".32"/>
-<!-- Winding stepping-stone path -->
-<path d="M174 176Q118 228 128 282Q140 342 192 396Q238 446 190 506Q158 552 178 626" fill="none" style="stroke:var(--card)" stroke-width="34" stroke-linecap="round" opacity=".16"/>
-<g aria-hidden="true" style="fill:#cfc9da" opacity=".7">
-<ellipse cx="164" cy="198" rx="14" ry="5.5"/><ellipse cx="136" cy="228" rx="16" ry="6"/>
-<ellipse cx="122" cy="262" rx="13" ry="5"/><ellipse cx="182" cy="434" rx="15" ry="5.5"/>
-<ellipse cx="192" cy="468" rx="14" ry="5"/><ellipse cx="176" cy="516" rx="15" ry="5.5"/>
-<ellipse cx="170" cy="554" rx="13" ry="5"/><ellipse cx="180" cy="592" rx="15" ry="5.5"/>
-</g>
-<!-- Soft mossy shrubs -->
-<g aria-hidden="true" style="fill:var(--hill2)" opacity=".75">
-<circle cx="28" cy="292" r="22"/><circle cx="52" cy="298" r="16"/>
-<circle cx="332" cy="306" r="24"/><circle cx="308" cy="316" r="15"/>
-<circle cx="34" cy="458" r="19"/><circle cx="338" cy="468" r="21"/>
-</g>
-<!-- Upper garden puddle -->
-<ellipse cx="222" cy="316" rx="22" ry="5" style="fill:var(--puddle)" opacity=".45"/>
-<ellipse class="ripple" cx="222" cy="316" rx="11" ry="2.6"/>
-<!-- Hanging Lantern Post -->
-<g aria-hidden="true">
-<ellipse cx="82" cy="290" rx="46" ry="12" style="fill:var(--glow)" opacity=".2"/>
-<path d="M56 286V174Q56 150 78 150H88Q100 150 100 163" fill="none" style="stroke:var(--post)" stroke-width="5" stroke-linecap="round"/>
-<ellipse cx="56" cy="287" rx="13" ry="4" style="fill:var(--post)"/>
-<circle class="lantern-glow" cx="100" cy="196" r="56" fill="url(#lglow)"/>
-<path d="M100 163V174" style="stroke:var(--post)" stroke-width="3"/>
-<path d="M86 178Q100 170 114 178Z" style="fill:var(--post)"/>
-<rect x="88" y="178" width="24" height="32" rx="8" style="fill:var(--butter);stroke:var(--post)" stroke-width="3"/>
-<path d="M95 188Q100 180 105 188Q100 199 95 188Z" fill="#fff6d4" opacity=".9"/>
-<path d="M90 211H110" style="stroke:var(--post)" stroke-width="3" stroke-linecap="round"/>
-</g>
-<!-- Tappable: Signboard (Exams) -->
-<g id="obj-exams" class="gobj" role="button" tabindex="0" aria-label="Open Exam countdown">
-<rect class="gobj-halo" x="206" y="172" width="118" height="114" rx="22"/>
-<g stroke="#625e7a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
-<path d="M265 268V192" stroke="#8a7a6e" stroke-width="7"/>
-<ellipse cx="265" cy="268" rx="12" ry="4" fill="#706b82" stroke="none" opacity=".55"/>
-<path d="M222 198L306 194L316 206L306 218L222 220Z" fill="#d9c6b4"/>
-<path d="M228 228L300 231L292 249L220 246L213 237Z" fill="#e2c2ce"/>
-<circle cx="264" cy="207" r="1.8" fill="#625e7a" stroke="none"/>
-<circle cx="264" cy="239" r="1.8" fill="#625e7a" stroke="none"/>
-<path d="M236 207H254M274 206H296M236 239H254M272 239H282" stroke="#625e7a" stroke-width="2" opacity=".45"/>
-</g>
-<g class="obj-badge hide" id="b-exams"><rect x="292" y="178" width="28" height="18" rx="9"/><text x="306" y="190.5"></text></g>
-<g class="obj-tag"><rect x="234" y="266" width="62" height="20" rx="10"/><text x="265" y="280">Exams</text></g>
-</g>
-<!-- Earned garden flowers -->
-<g id="flowers"></g>
-<!-- Centre Terrace: Bigger Cat -->
-<g transform="translate(144 416) scale(1.26) translate(-144 -416)">
-<g id="cat" role="button" tabindex="0" aria-label="Tap your cat" stroke="#625e7a" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" fill="#dfd9ea">
-<ellipse cx="144" cy="414" rx="35" ry="8" fill="#5e6e67" stroke="none" opacity=".32"/>
-<path class="tail" d="M122 397q-36 3-30-31" fill="none" stroke-width="8.5"/>
-<g class="cat-body">
-<ellipse cx="144" cy="386" rx="32" ry="27"/>
-<ellipse cx="144" cy="393" rx="15" ry="12" fill="#ede8f4" stroke="none"/>
-<g class="cat-paws" fill="#ede8f4">
-<ellipse cx="132" cy="410" rx="8" ry="5.5"/>
-<ellipse cx="156" cy="410" rx="8" ry="5.5"/>
-</g>
-</g>
-<g class="cat-head">
-<path d="M116 339l2-33 21 18h10l21-18 2 33q-2 27-28 27t-28-27z"/>
-<path d="M122 330l1-15 11 10z" fill="#e5b8c7" stroke="none" opacity=".62"/>
-<path d="M166 330l-1-15-11 10z" fill="#e5b8c7" stroke="none" opacity=".62"/>
-<g class="eyes-awake" stroke="none" fill="#625e7a"><circle cx="133" cy="340" r="3"/><circle cx="155" cy="340" r="3"/><circle cx="134" cy="338.8" r="1" fill="#fff"/><circle cx="156" cy="338.8" r="1" fill="#fff"/></g>
-<g class="eyes-read" stroke="none" fill="#625e7a"><circle cx="133" cy="344" r="2.7"/><circle cx="155" cy="344" r="2.7"/><path d="M129 339q4-2 8 0M151 339q4-2 8 0" fill="none" stroke="#625e7a" stroke-width="1.8"/></g>
-<path class="eyes-sleep" d="M128 342q5 5 10 0M150 342q5 5 10 0" fill="none"/>
-<circle cx="126" cy="347" r="3.4" fill="#e5b8c7" stroke="none" opacity=".68"/>
-<circle cx="162" cy="347" r="3.4" fill="#e5b8c7" stroke="none" opacity=".68"/>
-<path d="M140 349q4 4 8 0" fill="none"/>
-<path d="M119 346h-8M119 351l-7 2M169 346h8M169 351l7 2" fill="none" stroke-width="1.7" opacity=".55"/>
-<g id="cat-hat"></g>
-</g>
-<g class="cat-book">
-<path d="M120 377Q132 372 144 378Q156 372 168 377L166 398Q155 393 144 399Q133 393 122 398Z" fill="#b8c9dc"/>
-<path d="M123 375Q134 370 144 376V396Q134 390 124 395Z" fill="#f8f5fb" stroke-width="1.8"/>
-<path d="M165 375Q154 370 144 376V396Q154 390 164 395Z" fill="#f8f5fb" stroke-width="1.8"/>
-<path class="book-page" d="M144 376Q154 371 163 375V394Q154 389 144 395Z" fill="#efeaf6" stroke-width="1.4"/>
-<path d="M128 381h11M128 386h9M149 381h10" stroke="#8a84a3" stroke-width="1.4" opacity=".6"/>
-<ellipse cx="123" cy="390" rx="5.5" ry="4.5" fill="#ede8f4" stroke-width="2.2"/>
-<ellipse cx="165" cy="390" rx="5.5" ry="4.5" fill="#ede8f4" stroke-width="2.2"/>
-</g>
-</g>
-</g>
-<g class="zzz" aria-hidden="true"><text x="190" y="308">z</text><text x="204" y="292">z</text><text x="217" y="278">z</text></g>
-<!-- Tappable: Woven Basket (Today) -->
-<g id="obj-today" class="gobj" role="button" tabindex="0" aria-label="Open Today's list">
-<rect class="gobj-halo" x="226" y="344" width="110" height="106" rx="22"/>
-<g stroke="#625e7a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
-<ellipse cx="282" cy="422" rx="34" ry="7" fill="#5e6e67" stroke="none" opacity=".32"/>
-<path d="M254 388Q282 346 310 388" fill="none" stroke="#9e8772" stroke-width="5"/>
-<path d="M262 390L270 374L282 380L276 392Z" fill="#f7f2f8"/>
-<path d="M286 390L292 372L305 377L298 392Z" fill="#b8c9dc"/>
-<path d="M248 390H316L309 422H255Z" fill="#d8bf9f"/>
-<path d="M246 390Q282 382 318 390Q316 398 308 396Q294 405 282 396Q268 405 256 396Q248 398 246 390Z" fill="#e2c2ce"/>
-<path d="M258 407H306M260 415H304M272 399L274 421M290 399L288 421" stroke="#9e8268" stroke-width="1.6" opacity=".65"/>
-</g>
-<g class="obj-badge hide" id="b-today"><circle cx="312" cy="368" r="10.5"/><text x="312" y="371.5"></text></g>
-<g class="obj-tag"><rect x="252" y="424" width="60" height="20" rx="10"/><text x="282" y="438">Today</text></g>
-</g>
-<!-- Tappable: Study Desk (Study) -->
-<g id="obj-study" class="gobj" role="button" tabindex="0" aria-label="Open Study timer">
-<rect class="gobj-halo" x="26" y="486" width="136" height="124" rx="22"/>
-<g stroke="#625e7a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
-<ellipse cx="94" cy="585" rx="52" ry="9" fill="#5e6e67" stroke="none" opacity=".32"/>
-<path d="M52 544L48 584M136 544L140 584M64 544L62 574M124 544L126 574" stroke="#8a7462" stroke-width="5"/>
-<rect x="40" y="534" width="108" height="14" rx="5" fill="#c7ab92"/>
-<!-- Desk lamp -->
-<circle id="desk-glow" class="desk-lamp-glow" cx="62" cy="516" r="28" fill="url(#dglow)" stroke="none"/>
-<path d="M58 534V518Q58 506 70 506" fill="none" stroke="#625e7a" stroke-width="2.8"/>
-<path d="M62 512Q72 500 80 512Z" fill="#f3dc98"/>
-<!-- Tea mug + steam -->
-<rect x="116" y="520" width="16" height="14" rx="4" fill="#e2c2ce"/>
-<path d="M132 523Q137 523 137 527Q137 531 132 531" fill="none"/>
-<path class="steam" d="M121 516q-3-4 0-7M127 515q3-4 0-7"/>
-<!-- Open notebook -->
-<path d="M80 534L94 528L110 534Z" fill="#f8f5fb"/>
-</g>
-<g class="obj-badge hide" id="b-study"><rect x="118" y="492" width="32" height="17" rx="8.5"/><text x="134" y="503.5"></text></g>
-<g class="obj-tag"><rect x="64" y="588" width="60" height="20" rx="10"/><text x="94" y="602">Study</text></g>
-</g>
-<!-- Tappable: Diary Book on Stump (Diary) -->
-<g id="obj-diary" class="gobj" role="button" tabindex="0" aria-label="Open Diary">
-<rect class="gobj-halo" x="206" y="492" width="126" height="120" rx="22"/>
-<g stroke="#625e7a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
-<ellipse cx="270" cy="586" rx="42" ry="9" fill="#5e6e67" stroke="none" opacity=".32"/>
-<!-- Tree stump -->
-<path d="M236 556H304L308 584Q270 592 232 584Z" fill="#9c8672"/>
-<ellipse cx="270" cy="556" rx="34" ry="10" fill="#cbb39c"/>
-<!-- Book -->
-<path d="M240 546L268 532L302 544L274 559Z" fill="#b8a8cf"/>
-<path d="M240 546V556L274 568V559Z" fill="#9f8db8"/>
-<path d="M274 559V568L302 553V544Z" fill="#f7f3f9"/>
-<path d="M262 553Q261 564 266 574L272 567L277 574Q274 564 274 555" fill="#e2c2ce"/>
-<circle cx="272" cy="544" r="3" fill="#f3dc98" stroke="none" opacity=".85"/>
-</g>
-<g class="obj-badge hide" id="b-diary"><circle cx="304" cy="524" r="6"/></g>
-<g class="obj-tag"><rect x="240" y="588" width="60" height="20" rx="10"/><text x="270" y="602">Diary</text></g>
-</g>
-<!-- Bottom rainy pond, lily pad & tiny mushrooms -->
-<g aria-hidden="true">
-<ellipse cx="180" cy="672" rx="132" ry="30" style="fill:var(--puddle)" opacity=".68"/>
-<ellipse cx="180" cy="668" rx="106" ry="18" style="fill:var(--sky1)" opacity=".28"/>
-<ellipse class="ripple" cx="142" cy="670" rx="16" ry="4"/>
-<ellipse class="ripple" cx="236" cy="676" rx="14" ry="3.5"/>
-<path d="M204 662a16 9 0 1 1-4-5l-4 5Z" fill="#82a28e" stroke="#625e7a" stroke-width="1.8"/>
-<circle cx="196" cy="656" r="4" fill="#e2c2ce" stroke="#625e7a" stroke-width="1.4"/>
-<!-- Little toadstools & ferns -->
-<path d="M40 658V646M40 648Q32 644 40 640Q48 644 40 648Z" stroke="#625e7a" stroke-width="1.8" fill="#e2c2ce"/>
-<path d="M54 662V653M54 655Q48 652 54 649Q60 652 54 655Z" stroke="#625e7a" stroke-width="1.6" fill="#d9c6b4"/>
-<path d="M312 652q-4-11-12-13M316 652q1-13 8-16M314 652q8-9 14-8" fill="none" style="stroke:var(--hill1)" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M20 622q-3-9-9-10M24 622q2-11 7-13" fill="none" style="stroke:var(--hill1)" stroke-width="2.4" stroke-linecap="round"/>
-</g>
-<!-- Continuous gentle garden rain -->
-<g class="garden-rain" aria-hidden="true">
-<line x1="20" y1="0" x2="14" y2="18" style="animation-delay:0s;animation-duration:2.6s"/>
-<line x1="58" y1="0" x2="52" y2="16" style="animation-delay:-1.2s;animation-duration:2.9s"/>
-<line x1="98" y1="0" x2="92" y2="18" style="animation-delay:-.5s;animation-duration:2.5s"/>
-<line x1="140" y1="0" x2="134" y2="16" style="animation-delay:-1.9s;animation-duration:3s"/>
-<line x1="184" y1="0" x2="178" y2="18" style="animation-delay:-.8s;animation-duration:2.7s"/>
-<line x1="226" y1="0" x2="220" y2="16" style="animation-delay:-2.1s;animation-duration:3.1s"/>
-<line x1="268" y1="0" x2="262" y2="18" style="animation-delay:-.3s;animation-duration:2.6s"/>
-<line x1="308" y1="0" x2="302" y2="16" style="animation-delay:-1.6s;animation-duration:2.85s"/>
-<line x1="342" y1="0" x2="336" y2="17" style="animation-delay:-2.4s;animation-duration:2.95s"/>
-<line x1="42" y1="0" x2="36" y2="14" style="animation-delay:-1.5s;animation-duration:3.2s"/>
-<line x1="122" y1="0" x2="116" y2="15" style="animation-delay:-2.6s;animation-duration:2.8s"/>
-<line x1="204" y1="0" x2="198" y2="14" style="animation-delay:-.9s;animation-duration:3.15s"/>
-<line x1="288" y1="0" x2="282" y2="15" style="animation-delay:-1.8s;animation-duration:2.75s"/>
-<line x1="162" y1="0" x2="156" y2="16" style="animation-delay:-2.3s;animation-duration:2.65s"/>
-<line x1="78" y1="0" x2="72" y2="15" style="animation-delay:-.4s;animation-duration:3.05s"/>
-<line x1="248" y1="0" x2="242" y2="14" style="animation-delay:-1.1s;animation-duration:2.9s"/>
-</g>
+<div class="scene-track" id="scene-track" aria-label="Planner scenes, swipe left or right">
+<!-- Design 2: Rainy Greenhouse (default Home scene) -->
+<div class="scene-slide" data-scene="0">
+<div class="scene-stage" id="pet">
+<img class="scene-art" src="greenhouse.jpeg" alt="Rainy greenhouse courtyard at dusk" draggable="false">
+<svg class="scene-rain" viewBox="0 0 100 178" preserveAspectRatio="none" aria-hidden="true">
+<line x1="8" y1="0" x2="6" y2="9" style="animation-delay:0s;animation-duration:1.6s"/>
+<line x1="22" y1="0" x2="20" y2="8" style="animation-delay:-.7s;animation-duration:1.85s"/>
+<line x1="36" y1="0" x2="34" y2="9" style="animation-delay:-1.2s;animation-duration:1.55s"/>
+<line x1="51" y1="0" x2="49" y2="8" style="animation-delay:-.3s;animation-duration:1.75s"/>
+<line x1="65" y1="0" x2="63" y2="9" style="animation-delay:-1.4s;animation-duration:1.95s"/>
+<line x1="79" y1="0" x2="77" y2="8" style="animation-delay:-.9s;animation-duration:1.65s"/>
+<line x1="93" y1="0" x2="91" y2="9" style="animation-delay:-.5s;animation-duration:1.8s"/>
+<line x1="15" y1="0" x2="13" y2="7" style="animation-delay:-1.1s;animation-duration:2s"/>
+<line x1="44" y1="0" x2="42" y2="8" style="animation-delay:-.2s;animation-duration:1.9s"/>
+<line x1="72" y1="0" x2="70" y2="7" style="animation-delay:-1.5s;animation-duration:1.7s"/>
 </svg>
+<span class="lantern-spot" style="left:42.8%;top:23.8%;width:14%;height:8%" aria-hidden="true"></span>
+<span class="lantern-spot" style="left:49%;top:29%;width:12%;height:7%;animation-delay:-.8s" aria-hidden="true"></span>
+<span class="lantern-spot" style="left:55.5%;top:18.5%;width:14%;height:8%;animation-delay:-1.4s" aria-hidden="true"></span>
+<span class="lantern-spot" style="left:72.8%;top:19.5%;width:16%;height:9%;animation-delay:-.4s" aria-hidden="true"></span>
+<span class="lantern-spot" style="left:90.5%;top:55.5%;width:22%;height:12%;animation-delay:-1.1s" aria-hidden="true"></span>
+<div id="cat" class="scene-cat" role="button" tabindex="0" aria-label="Tap your cat">
+<img src="white-cat.png" alt="" draggable="false">
+<span class="cat-zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></span>
+</div>
+<button class="hotspot" data-action="exams" style="left:12%;top:20%;width:14%;height:9%" aria-label="Open Exam countdown"><span class="sr-only">Exam countdown</span></button>
+<button class="hotspot" data-action="today" style="left:78%;top:24%;width:19%;height:13%" aria-label="Open Today's list"><span class="sr-only">Today's list</span></button>
+<button class="hotspot" data-action="cal" style="left:79%;top:36%;width:16%;height:10%" aria-label="Open Calendar tab"><span class="sr-only">Calendar</span></button>
+<button class="hotspot" data-action="diary" style="left:6%;top:61%;width:22%;height:10%" aria-label="Open Diary tab"><span class="sr-only">Diary</span></button>
+<button class="hotspot" data-action="study" style="left:65%;top:57%;width:33%;height:21%" aria-label="Open Study timer"><span class="sr-only">Study timer</span></button>
+</div>
+</div>
+<!-- Design 3: Rainy Garden (swipe left to view) -->
+<div class="scene-slide" data-scene="1">
+<div class="scene-stage">
+<img class="scene-art" src="garden.jpeg" alt="Rainy garden bridge, pond, and study hut" draggable="false">
+<svg class="scene-rain" viewBox="0 0 100 178" preserveAspectRatio="none" aria-hidden="true">
+<line x1="10" y1="0" x2="8" y2="9" style="animation-delay:-.2s;animation-duration:1.7s"/>
+<line x1="25" y1="0" x2="23" y2="8" style="animation-delay:-.9s;animation-duration:1.9s"/>
+<line x1="40" y1="0" x2="38" y2="9" style="animation-delay:-1.4s;animation-duration:1.6s"/>
+<line x1="56" y1="0" x2="54" y2="8" style="animation-delay:-.4s;animation-duration:1.8s"/>
+<line x1="70" y1="0" x2="68" y2="9" style="animation-delay:-1.1s;animation-duration:1.95s"/>
+<line x1="84" y1="0" x2="82" y2="8" style="animation-delay:-.6s;animation-duration:1.65s"/>
+<line x1="95" y1="0" x2="93" y2="9" style="animation-delay:-1.5s;animation-duration:1.85s"/>
+<line x1="18" y1="0" x2="16" y2="7" style="animation-delay:-.7s;animation-duration:2s"/>
+<line x1="48" y1="0" x2="46" y2="8" style="animation-delay:-1.3s;animation-duration:1.75s"/>
+<line x1="76" y1="0" x2="74" y2="7" style="animation-delay:-.1s;animation-duration:1.9s"/>
+</svg>
+<span class="lantern-spot" style="left:31%;top:30%;width:16%;height:9%" aria-hidden="true"></span>
+<span class="lantern-spot" style="left:78%;top:24%;width:16%;height:9%;animation-delay:-1s" aria-hidden="true"></span>
+<span class="lantern-spot" style="left:13%;top:83%;width:15%;height:8%;animation-delay:-.5s" aria-hidden="true"></span>
+<button class="hotspot" data-action="exams" style="left:56%;top:21%;width:13%;height:14%" aria-label="Open Exam countdown"><span class="sr-only">Exam countdown</span></button>
+<button class="hotspot" data-action="today" style="left:6%;top:45%;width:21%;height:12%" aria-label="Open Today's list"><span class="sr-only">Today's list</span></button>
+<button class="hotspot" data-action="study" style="left:2%;top:67%;width:42%;height:27%;z-index:4" aria-label="Open Study timer"><span class="sr-only">Study timer</span></button>
+<button class="hotspot" data-action="cal" style="left:28%;top:75%;width:12%;height:9%;z-index:5" aria-label="Open Calendar tab"><span class="sr-only">Calendar</span></button>
+<button class="hotspot" data-action="diary" style="left:72%;top:71%;width:22%;height:12%" aria-label="Open Diary tab"><span class="sr-only">Diary</span></button>
+</div>
+</div>
+</div>
+<div class="scene-dots" id="scene-dots" aria-label="Choose scene">
+<button type="button" data-slide="0" aria-current="true" aria-label="Greenhouse scene"></button>
+<button type="button" data-slide="1" aria-current="false" aria-label="Garden scene"></button>
+</div>
 <p id="petsay"></p>
 </div>
 <div class="card word-card"><h1 id="yr"></h1><input id="word" aria-label="Your word for the year" placeholder="your word for the year"></div>
@@ -523,11 +405,14 @@ $("#word").onchange=e=>{D.word=e.target.value;save()};
 $("#mood").onchange=e=>{D.mood[key(now)]=e.target.value;save()};
 const left=Math.round((new Date(year,0,1)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
 $("#count").textContent=left>0?left+(left===1?" day":" days")+" until a new page":"A new page, one day at a time";
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+function switchTab(tab){
   closeSheet();
   if(dDirty&&$("#dtext").value.trim())saveDiary(true);
-  document.querySelectorAll("section").forEach(s=>s.classList.toggle("show",s.id===b.dataset.tab));
-  document.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-current",x===b));scrollTo(0,0)});
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("show",s.id===tab));
+  document.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-current",x.dataset.tab===tab));
+  scrollTo(0,0);
+}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 $("#yr").textContent=year;
 for(let y=2027;y<=thisYear+1;y++)$("#year").add(new Option(y+" planner",y,false,y===year));
 $("#year").onchange=e=>location.search="?y="+e.target.value;
@@ -604,7 +489,6 @@ function study(){
   $("#timer").textContent=started?"Stop and save":"Start studying";
   const log=D.study||{};
   $("#studied").textContent="Today: "+mins(log[key(new Date())]||0)+" · This week: "+mins(week.reduce((t,k)=>t+(log[k]||0),0));
-  updateBadges();
   catMood();
 }
 $("#timer").onclick=()=>{
@@ -622,7 +506,6 @@ function exams(){
       el("button",{className:"x",textContent:"✕",ariaLabel:"Remove",onclick:()=>{C.exams.splice(i,1);save();exams()}}));
     box.append(row);
   });
-  updateBadges();
 }
 $("#exadd").onclick=()=>{
   const t=$("#exname").value.trim(),d=$("#exdate").value;
@@ -684,11 +567,8 @@ function pet(){
   const habits=(L.habits||[]).reduce((t,x)=>t+Object.values(x.d||{}).filter(Boolean).length,0);
   const studied=Math.floor(Object.values(D.study||{}).reduce((a,b)=>a+b,0)/1500);
   const pts=ticks+habits+studied,n=Math.min(12,Math.floor(pts/3));
-  const spots=[34,58,82,208,228,248,268,288,308,118,46,238];
-  $("#flowers").innerHTML=spots.slice(0,n).map((x,i)=>{const y=i<3?392+(i%2)*10:i<9?292+(i%3)*12:i===9?434:i===10?422:452;return `<path d="M${x} ${y+22}V${y}" stroke="#5f7c6c" stroke-width="3" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="8" fill="${["#e2c2ce","#b8c9dc","#cbb8e2"][i%3]}" stroke="#625e7a" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="2.8" fill="#f3dc98"/>`}).join("");
   const base=n>=12?"Your garden is in full bloom · "+pts+" drops":pts+" drops · "+(3-pts%3)+" more to grow a flower";
   $("#petsay").textContent=petNote?petNote+" · "+base:base;
-  updateBadges();
 }
 const isoDate=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const shiftDay=(s,n)=>{const [y,m,d]=s.split("-").map(Number);return isoDate(new Date(y,m-1,d+n))};
@@ -714,7 +594,6 @@ function diaryList(){
     btn.append(el("b",{textContent:fmtDay(k)}),el("small",{textContent:snip}));
     box.append(btn);
   });
-  updateBadges();
 }
 function loadDiaryDay(day,fromSnapshot){
   if(fromSnapshot){
@@ -808,57 +687,53 @@ function sparkle(host){
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest&&e.target.closest("button");
-  if(!b)return;
+  if(!b||b.classList.contains("hotspot")||b.closest("#scene-dots"))return;
   b.classList.remove("bounce");void b.offsetWidth;b.classList.add("bounce");
 });
 const panelTitles={exams:"Exam countdown",study:"Study time",today:"Today, gently"};
 function openSheet(name){
   closeSheet();
   $("#sheet-bg").classList.add("open");
-  if(name==="diary"){
-    $("#diary").classList.add("sheet-diary");
-    return;
-  }
   $("#sheet-title").textContent=panelTitles[name]||"";
   document.querySelectorAll(".sheet-body").forEach(b=>b.classList.toggle("show",b.dataset.panel===name));
   $("#sheet-panel").classList.add("open");
 }
 function closeSheet(){
-  if($("#diary").classList.contains("sheet-diary")&&dDirty&&$("#dtext").value.trim())saveDiary();
   $("#sheet-bg").classList.remove("open");
   $("#sheet-panel").classList.remove("open");
-  $("#diary").classList.remove("sheet-diary");
 }
 $("#sheet-bg").onclick=closeSheet;
 $("#sheet-close").onclick=closeSheet;
-$("#diary-sheet-close").onclick=closeSheet;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
-[["#obj-exams","exams"],["#obj-study","study"],["#obj-today","today"],["#obj-diary","diary"]].forEach(([sel,name])=>{
-  const node=$(sel);if(!node)return;
-  node.addEventListener("click",()=>openSheet(name));
-  node.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openSheet(name)}});
-});
-function updateBadges(){
-  const todayTodo=(D.lists?.today||[]).filter(x=>!x.c).length;
-  const bt=$("#b-today");
-  if(bt&&bt.querySelector){bt.classList.toggle("hide",!todayTodo);const t=bt.querySelector("text");if(t)t.textContent=todayTodo>9?"9+":String(todayTodo)}
-  const now0=new Date();now0.setHours(0,0,0,0);
-  const nextEx=(C.exams||[]).map(x=>Math.round((new Date(x.d+"T00:00")-now0)/864e5)).filter(n=>n>=0).sort((a,b)=>a-b)[0];
-  const be=$("#b-exams");
-  if(be&&be.querySelector){be.classList.toggle("hide",nextEx===undefined);const t=be.querySelector("text");if(t&&nextEx!==undefined)t.textContent=nextEx===0?"0d":nextEx+"d"}
-  const bs=$("#b-study"),dg=$("#desk-glow");
-  if(bs&&bs.querySelector){bs.classList.toggle("hide",!started);const t=bs.querySelector("text");if(t)t.textContent="ON"}
-  if(dg)dg.classList.toggle("on",!!started);
-  const bd=$("#b-diary");
-  if(bd){const e=dEffective(isoDate(now));bd.classList.toggle("hide",!(e&&e.text&&e.text.trim()))}
+document.querySelectorAll(".hotspot").forEach(h=>h.addEventListener("click",()=>{
+  h.classList.remove("touched");void h.offsetWidth;h.classList.add("touched");
+  setTimeout(()=>h.classList.remove("touched"),420);
+  const act=h.dataset.action;
+  setTimeout(()=>{
+    if(act==="diary"||act==="cal")switchTab(act);
+    else openSheet(act);
+  },140);
+}));
+const track=$("#scene-track"),dots=document.querySelectorAll("#scene-dots button");
+const setDot=i=>dots.forEach((d,n)=>d.setAttribute("aria-current",String(n===i)));
+if(track){
+  track.addEventListener("scroll",()=>{
+    const w=track.clientWidth||1;
+    setDot(Math.round(track.scrollLeft/w));
+  },{passive:true});
+  dots.forEach(d=>d.onclick=()=>{
+    const idx=+d.dataset.slide;
+    track.scrollTo({left:idx*track.clientWidth,behavior:"smooth"});
+    setDot(idx);
+  });
 }
 function catMood(){
   const reading=!!started,h=new Date().getHours(),asleep=!reading&&(h>=20||h<6);
-  $("#pet").classList.toggle("study",reading);
-  $("#pet").classList.toggle("sleep",asleep);
-  $("#pet").setAttribute("aria-label",reading?"Your cat is reading along while you study":asleep?"Your cat is sleeping in the rainy garden":"Your cat is awake in the rainy garden");
+  $("#cat").classList.toggle("study",reading);
+  $("#cat").classList.toggle("sleep",asleep);
+  $("#cat").setAttribute("aria-label",reading?"Your cat is keeping you company while you study":asleep?"Your cat is sleeping":"Your cat is awake");
 }
 catMood();setInterval(catMood,60000);
-$("#cat").onclick=()=>{const c=$("#cat");c.classList.remove("hop");c.getBoundingClientRect();c.classList.add("hop")};
+$("#cat").onclick=()=>{const c=$("#cat");c.classList.remove("hop");void c.offsetWidth;c.classList.add("hop")};
 $("#cat").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("#cat").onclick()}};
 </script></body></html>
