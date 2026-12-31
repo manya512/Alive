@@ -31,51 +31,58 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background-color:var(--bg);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:18px 18px;color:var(--ink);font:16px/1.5 Nunito,sans-serif;-webkit-tap-highlight-color:transparent}
-main{max-width:30rem;margin:auto;padding:.85rem .85rem 6.2rem}
+main{max-width:30rem;margin:auto;padding:.85rem .85rem 2.5rem}
+main.on-home{max-width:none;padding:0;margin:0}
 h1,h2{font-family:Gaegu,cursive;margin:.2rem 0 .45rem;line-height:1.1}
 h1{font-size:2.1rem}h2{font-size:1.55rem}
 p{color:var(--soft);margin:.35rem 0}
 section{display:none}section.show{display:block}
 .card{background:var(--card);border:2.5px solid var(--line);border-radius:1.25rem;box-shadow:0 4px 0 var(--edge);padding:.85rem .9rem;margin:.85rem 0}
-.home-top{display:flex;align-items:center;gap:.5rem;margin-bottom:.75rem}
-.home-top select{width:auto;min-width:0;flex:0 0 auto;font-weight:700;padding:.4rem .6rem;border-radius:.9rem;background:var(--card);box-shadow:0 2px 0 var(--edge);font-size:.9rem}
-.count-pill{flex:1;min-width:0;text-align:center;font-size:.82rem;font-weight:700;line-height:1.2;color:var(--soft);background:var(--card);border:2px solid var(--line);border-radius:99px;padding:.38rem .6rem;box-shadow:0 2px 0 var(--edge);margin:0}
-.garden-card{background:var(--card);border:2.5px solid var(--line);border-radius:1.45rem;box-shadow:0 5px 0 var(--edge);padding:.4rem;margin-bottom:.75rem;overflow:hidden}
-.scene-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:1.1rem}
-.scene-track::-webkit-scrollbar{display:none}
-.scene-slide{flex:0 0 100%;width:100%;scroll-snap-align:start;position:relative;overflow:hidden}
-.scene-stage{position:relative;width:100%;user-select:none}
-.scene-art{display:block;width:100%;height:auto;pointer-events:none}
-.scene-rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.scene-rain line{stroke:#d7e5f7;stroke-width:.42;stroke-linecap:round;opacity:.45;animation:srain 1.7s linear infinite}
-@keyframes srain{0%{transform:translate(8px,-24px);opacity:0}15%{opacity:.46}85%{opacity:.38}100%{transform:translate(-18px,210px);opacity:0}}
+.home-top{position:fixed;top:calc(.65rem + env(safe-area-inset-top,0px));left:.65rem;right:.65rem;z-index:12;display:flex;align-items:center;gap:.45rem;pointer-events:none}
+.home-top>*{pointer-events:auto}
+.home-top select{width:auto;min-width:0;flex:0 0 auto;font-weight:700;padding:.38rem .58rem;border-radius:.9rem;background:var(--card);box-shadow:0 3px 0 var(--edge);font-size:.86rem}
+.count-pill{flex:1;min-width:0;text-align:center;font-size:.78rem;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:99px;padding:.36rem .58rem;box-shadow:0 3px 0 var(--edge);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+.help-btn{width:2.15rem;height:2.15rem;padding:0;border-radius:99px;background:var(--card);font:700 1.05rem Gaegu,cursive;flex:0 0 auto;display:grid;place-content:center}
+.map-viewport{position:fixed;inset:0;overflow:hidden;background:#1c1b2e;touch-action:none;cursor:grab;user-select:none}
+.map-viewport.dragging{cursor:grabbing}
+.map-stage{position:absolute;left:0;top:0;width:820px;height:820px;transform-origin:0 0;will-change:transform}
+.map-art{display:block;width:100%;height:100%;pointer-events:none}
+.map-rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.map-rain line{stroke:#dce8f8;stroke-width:1.4;stroke-linecap:round;opacity:.42;animation:mrain 1.7s linear infinite}
+@keyframes mrain{0%{transform:translate(16px,-36px);opacity:0}12%{opacity:.46}88%{opacity:.38}100%{transform:translate(-38px,1040px);opacity:0}}
 .lantern-spot{position:absolute;border-radius:50%;pointer-events:none;z-index:2;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,229,148,.48) 0%,rgba(255,229,148,.14) 52%,rgba(255,229,148,0) 74%);animation:lflicker 3.2s ease-in-out infinite alternate}
-@keyframes lflicker{0%{opacity:.62;transform:translate(-50%,-50%) scale(.94)}50%{opacity:.95;transform:translate(-50%,-50%) scale(1.05)}100%{opacity:.76;transform:translate(-50%,-50%) scale(.98)}}
-.scene-cat{position:absolute;left:34%;top:72%;width:31%;z-index:3;cursor:pointer;transform-origin:center bottom;filter:drop-shadow(0 5px 5px rgba(32,26,48,.34));animation:cat-idle 4.2s ease-in-out infinite}
+@keyframes lflicker{0%{opacity:.58;transform:translate(-50%,-50%) scale(.94)}50%{opacity:.95;transform:translate(-50%,-50%) scale(1.06)}100%{opacity:.74;transform:translate(-50%,-50%) scale(.98)}}
+.scene-cat{position:absolute;left:47.5%;top:44.5%;width:13.5%;z-index:3;cursor:pointer;transform-origin:center bottom;filter:drop-shadow(0 6px 6px rgba(24,20,38,.45));animation:cat-idle 4.2s ease-in-out infinite}
 .scene-cat img{display:block;width:100%;height:auto;pointer-events:none}
 .scene-cat.hop{animation:cat-hop .5s cubic-bezier(.34,1.56,.64,1)}
-@keyframes cat-idle{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-1.5px) scaleY(1.028)}}
-@keyframes cat-hop{45%{transform:translateY(-10px) scale(1.04,.96)}75%{transform:translateY(-2px)}}
-.scene-cat .cat-zzz{display:none;position:absolute;right:4%;top:-14%;font:700 1.05rem Gaegu,cursive;color:#fff6d6;text-shadow:0 1px 3px rgba(30,26,50,.55);pointer-events:none}
+@keyframes cat-idle{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-1.8px) scaleY(1.032)}}
+@keyframes cat-hop{45%{transform:translateY(-11px) scale(1.04,.96)}75%{transform:translateY(-2px)}}
+.scene-cat .cat-zzz{display:none;position:absolute;right:-6%;top:-18%;font:700 1.05rem Gaegu,cursive;color:#fff6d6;text-shadow:0 1px 3px rgba(24,20,38,.65);pointer-events:none}
 .scene-cat.sleep img{filter:brightness(.92)}
 .scene-cat.sleep .cat-zzz{display:block}
 .scene-cat.sleep .cat-zzz span{display:inline-block;opacity:0;animation:zzz 3.6s ease-in-out infinite}
 .scene-cat.sleep .cat-zzz span:nth-child(2){animation-delay:1.2s;font-size:.85rem}
 .scene-cat.sleep .cat-zzz span:nth-child(3){animation-delay:2.4s;font-size:.7rem}
-.hotspot{position:absolute;z-index:4;background:transparent;border:0;box-shadow:none;padding:0;margin:0;border-radius:1.1rem;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.hotspot:active{transform:none;box-shadow:none}
-.hotspot::after{content:"";position:absolute;inset:-14%;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,240,185,.56) 0%,rgba(255,240,185,.18) 48%,rgba(255,240,185,0) 74%);transition:opacity .22s}
-.hotspot:focus-visible{outline:2px dashed #fff6d6;outline-offset:2px}
-.hotspot.touched::after{opacity:1}
-.hotspot.touched{animation:hs-bounce .36s cubic-bezier(.34,1.56,.64,1)}
-@keyframes hs-bounce{0%{transform:scale(1)}40%{transform:scale(1.08)}75%{transform:scale(.96)}100%{transform:scale(1)}}
+.map-overlay{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.map-obj{pointer-events:all;cursor:pointer;outline:none}
+.map-obj .outline{fill:rgba(255,246,214,.06);stroke:#fff6dc;stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,242,196,.85));animation:obj-pulse 2.8s ease-in-out infinite}
+.map-obj:hover .outline,.map-obj:focus-visible .outline,.map-obj.touched .outline{fill:rgba(255,246,214,.2);stroke:#fffbe8;stroke-width:4.4;filter:drop-shadow(0 0 12px rgba(255,246,210,1))}
+.map-obj .sparkle{fill:#fff8dc;transform-box:fill-box;transform-origin:center;animation:spark-twinkle 2.4s ease-in-out infinite}
+.map-obj:nth-child(even) .outline,.map-obj:nth-child(even) .sparkle{animation-delay:-1.2s}
+@keyframes obj-pulse{0%,100%{opacity:.78;filter:drop-shadow(0 0 4px rgba(255,242,196,.65))}50%{opacity:1;filter:drop-shadow(0 0 10px rgba(255,244,204,.95))}}
+@keyframes spark-twinkle{0%,100%{opacity:.4;transform:scale(.78) rotate(0deg)}50%{opacity:1;transform:scale(1.18) rotate(12deg)}}
+.home-bottom{position:fixed;left:.65rem;right:.65rem;bottom:calc(.7rem + env(safe-area-inset-bottom,0px));z-index:12;display:flex;flex-direction:column;align-items:center;gap:.45rem;pointer-events:none}
+.home-bottom>*{pointer-events:auto}
+.first-hint{background:var(--butter);color:#3f3b56;border:2px solid #8a7e5c;border-radius:99px;padding:.38rem .85rem;font-size:.82rem;font-weight:700;box-shadow:0 3px 0 rgba(40,34,60,.35);cursor:pointer;text-align:center}
+.word-pill{display:flex;align-items:center;gap:.5rem;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:.32rem .85rem;box-shadow:0 3px 0 var(--edge);max-width:22rem;width:100%}
+.word-pill b{font:700 1.2rem Gaegu,cursive;white-space:nowrap}
+.word-pill input{font:700 1.05rem Gaegu,cursive;background:transparent;border:0;border-bottom:1.5px dashed var(--line);border-radius:0;padding:.05rem .15rem;min-width:0;flex:1}
+.back-btn{display:inline-flex;align-items:center;gap:.35rem;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:.38rem .85rem;font-size:.86rem;margin-bottom:.65rem}
+.guide-list{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin:.5rem 0}
+.guide-item{background:var(--card2);border:2px solid var(--line);border-radius:.9rem;padding:.5rem .6rem;text-align:left;font-size:.84rem;box-shadow:0 2px 0 var(--edge)}
+.guide-item b{display:block;font-size:.9rem;color:var(--ink)}
+.guide-item small{color:var(--soft);font-weight:400}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.scene-dots{display:flex;justify-content:center;gap:.45rem;margin:.48rem 0 .1rem}
-.scene-dots button{width:.52rem;height:.52rem;padding:0;border-radius:99px;border:0;box-shadow:none;background:var(--line);transition:width .2s,background .2s}
-.scene-dots button[aria-current="true"]{width:1.3rem;background:var(--ink)}
-.scene-dots button:active{transform:none;box-shadow:none}
-#petsay{text-align:center;font-size:.86rem;font-weight:700;color:var(--soft);background:var(--card2);border:1.5px solid var(--line);border-radius:.9rem;padding:.38rem .65rem;margin:.42rem .05rem .05rem}
-.word-card{display:flex;align-items:center;gap:.65rem;padding:.55rem .88rem;margin:.7rem 0 0}
 .word-card h1{margin:0;font-size:1.95rem;color:var(--ink);white-space:nowrap}
 #word{font:700 1.45rem Gaegu,cursive;text-align:left;background:transparent;border:0;border-bottom:2px dashed var(--line);border-radius:0;padding:.15rem .2rem;box-shadow:none;min-width:0;flex:1}
 #word::placeholder{color:var(--soft)}
@@ -195,92 +202,91 @@ nav button[aria-current=true]{background:var(--blue);border-color:var(--line);co
   .word-card h1{font-size:1.7rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .scene-rain line,.lantern-spot,.scene-cat,.scene-cat.hop,.scene-cat.sleep .cat-zzz span,.hotspot.touched,.bounce,.spark{animation:none}
-  button,nav button,.hotspot::after,.scene-dots button,.sheet-bg,.sheet-panel,.row input[type=checkbox],.row input[type=checkbox]::before{transition:none}
-  .scene-cat.sleep .cat-zzz span{opacity:.85}.scene-rain line{opacity:.25}.spark{display:none}
+  .map-rain line,.lantern-spot,.scene-cat,.scene-cat.hop,.scene-cat.sleep .cat-zzz span,.map-obj .outline,.map-obj .sparkle,.bounce,.spark{animation:none}
+  button,.sheet-bg,.sheet-panel,.row input[type=checkbox],.row input[type=checkbox]::before{transition:none}
+  .scene-cat.sleep .cat-zzz span{opacity:.85}.map-rain line{opacity:.25}.spark{display:none}
 }
 </style></head><body>
 <div id="gate" style="max-width:30rem;margin:auto;padding:4rem 1rem;text-align:center"><h1>Rainy day planner</h1><p id="msg">Loading…</p><button id="in" hidden>Sign in with Google</button></div>
-<main hidden>
+<main hidden class="on-home">
 <section id="home" class="show">
-<div class="home-top"><select id="year" aria-label="Planner year"></select><p id="count" class="count-pill"></p></div>
-<div class="garden-card">
-<div class="scene-track" id="scene-track" aria-label="Planner scenes, swipe left or right">
-<!-- Design 2: Rainy Greenhouse (default Home scene) -->
-<div class="scene-slide" data-scene="0">
-<div class="scene-stage" id="pet">
-<img class="scene-art" src="greenhouse.jpeg" alt="Rainy greenhouse courtyard at dusk" draggable="false">
-<svg class="scene-rain" viewBox="0 0 100 178" preserveAspectRatio="none" aria-hidden="true">
-<line x1="8" y1="0" x2="6" y2="9" style="animation-delay:0s;animation-duration:1.6s"/>
-<line x1="22" y1="0" x2="20" y2="8" style="animation-delay:-.7s;animation-duration:1.85s"/>
-<line x1="36" y1="0" x2="34" y2="9" style="animation-delay:-1.2s;animation-duration:1.55s"/>
-<line x1="51" y1="0" x2="49" y2="8" style="animation-delay:-.3s;animation-duration:1.75s"/>
-<line x1="65" y1="0" x2="63" y2="9" style="animation-delay:-1.4s;animation-duration:1.95s"/>
-<line x1="79" y1="0" x2="77" y2="8" style="animation-delay:-.9s;animation-duration:1.65s"/>
-<line x1="93" y1="0" x2="91" y2="9" style="animation-delay:-.5s;animation-duration:1.8s"/>
-<line x1="15" y1="0" x2="13" y2="7" style="animation-delay:-1.1s;animation-duration:2s"/>
-<line x1="44" y1="0" x2="42" y2="8" style="animation-delay:-.2s;animation-duration:1.9s"/>
-<line x1="72" y1="0" x2="70" y2="7" style="animation-delay:-1.5s;animation-duration:1.7s"/>
+<div class="home-top">
+<select id="year" aria-label="Planner year"></select>
+<p id="petsay" class="count-pill"></p>
+<button type="button" id="help-btn" class="help-btn" aria-label="Show sanctuary guide">?</button>
+</div>
+<div class="map-viewport" id="map-viewport" aria-label="Draggable rainy sanctuary map">
+<div class="map-stage" id="map-stage">
+<img class="map-art" src="sanctuary.jpeg" alt="Rainy greenhouse sanctuary map" draggable="false">
+<svg class="map-rain" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+<line x1="70" y1="0" x2="52" y2="34" style="animation-delay:0s;animation-duration:1.6s"/>
+<line x1="185" y1="0" x2="167" y2="30" style="animation-delay:-.7s;animation-duration:1.85s"/>
+<line x1="310" y1="0" x2="292" y2="34" style="animation-delay:-1.2s;animation-duration:1.55s"/>
+<line x1="435" y1="0" x2="417" y2="30" style="animation-delay:-.3s;animation-duration:1.75s"/>
+<line x1="560" y1="0" x2="542" y2="34" style="animation-delay:-1.4s;animation-duration:1.95s"/>
+<line x1="685" y1="0" x2="667" y2="30" style="animation-delay:-.9s;animation-duration:1.65s"/>
+<line x1="810" y1="0" x2="792" y2="34" style="animation-delay:-.5s;animation-duration:1.8s"/>
+<line x1="930" y1="0" x2="912" y2="30" style="animation-delay:-1.1s;animation-duration:2s"/>
+<line x1="130" y1="0" x2="112" y2="28" style="animation-delay:-.2s;animation-duration:1.9s"/>
+<line x1="495" y1="0" x2="477" y2="28" style="animation-delay:-1.5s;animation-duration:1.7s"/>
+<line x1="745" y1="0" x2="727" y2="30" style="animation-delay:-.4s;animation-duration:1.85s"/>
+<line x1="870" y1="0" x2="852" y2="28" style="animation-delay:-1.3s;animation-duration:1.75s"/>
 </svg>
-<span class="lantern-spot" style="left:42.8%;top:23.8%;width:14%;height:8%" aria-hidden="true"></span>
-<span class="lantern-spot" style="left:49%;top:29%;width:12%;height:7%;animation-delay:-.8s" aria-hidden="true"></span>
-<span class="lantern-spot" style="left:55.5%;top:18.5%;width:14%;height:8%;animation-delay:-1.4s" aria-hidden="true"></span>
-<span class="lantern-spot" style="left:72.8%;top:19.5%;width:16%;height:9%;animation-delay:-.4s" aria-hidden="true"></span>
-<span class="lantern-spot" style="left:90.5%;top:55.5%;width:22%;height:12%;animation-delay:-1.1s" aria-hidden="true"></span>
+<span class="lantern-spot" style="left:17.2%;top:24%;width:12%;height:12%" aria-hidden="true"></span>
+<span class="lantern-spot" style="left:23.8%;top:26.5%;width:12%;height:12%;animation-delay:-.7s" aria-hidden="true"></span>
+<span class="lantern-spot" style="left:33%;top:18.5%;width:12%;height:12%;animation-delay:-1.4s" aria-hidden="true"></span>
+<span class="lantern-spot" style="left:46%;top:24.5%;width:12%;height:12%;animation-delay:-.4s" aria-hidden="true"></span>
+<span class="lantern-spot" style="left:49.5%;top:27%;width:12%;height:12%;animation-delay:-1s" aria-hidden="true"></span>
+<span class="lantern-spot" style="left:67.5%;top:21.5%;width:15%;height:15%;animation-delay:-.9s" aria-hidden="true"></span>
 <div id="cat" class="scene-cat" role="button" tabindex="0" aria-label="Tap your cat">
 <img src="white-cat.png" alt="" draggable="false">
 <span class="cat-zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></span>
 </div>
-<button type="button" class="hotspot" data-action="exams" style="left:11%;top:19%;width:16%;height:11%" aria-label="Open Exam countdown"><span class="sr-only">Exam countdown</span></button>
-<button type="button" class="hotspot" data-action="today" style="left:77%;top:23%;width:21%;height:15%" aria-label="Open Today's list"><span class="sr-only">Today's list</span></button>
-<button type="button" class="hotspot" data-action="cal" style="left:78%;top:35%;width:18%;height:12%" aria-label="Open Calendar tab"><span class="sr-only">Calendar</span></button>
-<button type="button" class="hotspot" data-action="diary" style="left:5%;top:60%;width:24%;height:12%" aria-label="Open Diary tab"><span class="sr-only">Diary</span></button>
-<button type="button" class="hotspot" data-action="study" style="left:64%;top:56%;width:35%;height:23%" aria-label="Open Study timer"><span class="sr-only">Study timer</span></button>
-</div>
-</div>
-<!-- Design 3: Rainy Garden (swipe left to view) -->
-<div class="scene-slide" data-scene="1">
-<div class="scene-stage">
-<img class="scene-art" src="garden.jpeg" alt="Rainy garden bridge, pond, and study hut" draggable="false">
-<svg class="scene-rain" viewBox="0 0 100 178" preserveAspectRatio="none" aria-hidden="true">
-<line x1="10" y1="0" x2="8" y2="9" style="animation-delay:-.2s;animation-duration:1.7s"/>
-<line x1="25" y1="0" x2="23" y2="8" style="animation-delay:-.9s;animation-duration:1.9s"/>
-<line x1="40" y1="0" x2="38" y2="9" style="animation-delay:-1.4s;animation-duration:1.6s"/>
-<line x1="56" y1="0" x2="54" y2="8" style="animation-delay:-.4s;animation-duration:1.8s"/>
-<line x1="70" y1="0" x2="68" y2="9" style="animation-delay:-1.1s;animation-duration:1.95s"/>
-<line x1="84" y1="0" x2="82" y2="8" style="animation-delay:-.6s;animation-duration:1.65s"/>
-<line x1="95" y1="0" x2="93" y2="9" style="animation-delay:-1.5s;animation-duration:1.85s"/>
-<line x1="18" y1="0" x2="16" y2="7" style="animation-delay:-.7s;animation-duration:2s"/>
-<line x1="48" y1="0" x2="46" y2="8" style="animation-delay:-1.3s;animation-duration:1.75s"/>
-<line x1="76" y1="0" x2="74" y2="7" style="animation-delay:-.1s;animation-duration:1.9s"/>
+<svg class="map-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+<g class="map-obj" data-action="diary" data-name="Diary" data-desc="Ribbon book" role="button" tabindex="0" aria-label="Open Diary (ribbon book)">
+<path class="outline" d="M115 628 L178 602 L222 624 L218 644 L162 666 L115 644 Z"/>
+<path class="sparkle" d="M228 594 L231 601 L238 604 L231 607 L228 614 L225 607 L218 604 L225 601 Z"/>
+</g>
+<g class="map-obj" data-action="exams" data-name="Exam countdown" data-desc="Hanging signboard" role="button" tabindex="0" aria-label="Open Exam countdown (hanging signboard)">
+<path class="outline" d="M296 290 L356 282 L356 336 L296 346 Z"/>
+<path class="sparkle" d="M362 268 L365 275 L372 278 L365 281 L362 288 L359 281 L352 278 L359 275 Z"/>
+</g>
+<g class="map-obj" data-action="study" data-name="Study timer" data-desc="Desk with lamp" role="button" tabindex="0" aria-label="Open Study timer (desk with lamp)">
+<path class="outline" d="M648 242 L658 202 L688 202 L696 242 L788 248 L788 345 L736 364 L622 338 L622 250 Z"/>
+<path class="sparkle" d="M792 214 L795 221 L802 224 L795 227 L792 234 L789 227 L782 224 L789 221 Z"/>
+</g>
+<g class="map-obj" data-action="today" data-name="Today, gently" data-desc="Hanging basket" role="button" tabindex="0" aria-label="Open Today's list (hanging basket)">
+<path class="outline" d="M815 274 L848 325 L868 336 L864 405 L792 405 L788 336 L810 324 Z"/>
+<path class="sparkle" d="M876 318 L879 325 L886 328 L879 331 L876 338 L873 331 L866 328 L873 325 Z"/>
+</g>
+<g class="map-obj" data-action="cal" data-name="Calendar" data-desc="Wall calendar" role="button" tabindex="0" aria-label="Open Calendar (wall calendar)">
+<path class="outline" d="M794 426 L862 436 L856 502 L786 492 Z"/>
+<path class="sparkle" d="M868 426 L871 433 L878 436 L871 439 L868 446 L865 439 L858 436 L865 433 Z"/>
+</g>
+<g class="map-obj" data-action="mem" data-name="Memories &amp; backup" data-desc="Photo frames" role="button" tabindex="0" aria-label="Open Memories and Backup (photo frames)">
+<path class="outline" d="M910 232 L996 220 L996 356 L910 358 Z"/>
+<path class="sparkle" d="M902 214 L905 221 L912 224 L905 227 L902 234 L899 227 L892 224 L899 221 Z"/>
+</g>
+<g class="map-obj" data-action="goals" data-name="Goals" data-desc="Potted sprout" role="button" tabindex="0" aria-label="Open Goals (potted sprout)">
+<path class="outline" d="M500 780 Q536 730 578 776 L566 882 Q536 894 510 880 Z"/>
+<path class="sparkle" d="M584 756 L587 763 L594 766 L587 769 L584 776 L581 769 L574 766 L581 763 Z"/>
+</g>
+<g class="map-obj" data-action="track" data-name="Habits &amp; mood" data-desc="Watering can" role="button" tabindex="0" aria-label="Open Habits and Mood (watering can)">
+<path class="outline" d="M644 832 L688 848 L718 812 Q745 790 774 812 L788 852 L772 900 L708 898 L694 868 L644 842 Z"/>
+<path class="sparkle" d="M792 794 L795 801 L802 804 L795 807 L792 814 L789 807 L782 804 L789 801 Z"/>
+</g>
 </svg>
-<span class="lantern-spot" style="left:31%;top:30%;width:16%;height:9%" aria-hidden="true"></span>
-<span class="lantern-spot" style="left:78%;top:24%;width:16%;height:9%;animation-delay:-1s" aria-hidden="true"></span>
-<span class="lantern-spot" style="left:13%;top:83%;width:15%;height:8%;animation-delay:-.5s" aria-hidden="true"></span>
-<div class="scene-cat" style="left:39%;top:38%;width:24%" role="button" tabindex="0" aria-label="Tap your cat">
-<img src="white-cat.png" alt="" draggable="false">
-<span class="cat-zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></span>
-</div>
-<button type="button" class="hotspot" data-action="exams" style="left:55%;top:20%;width:15%;height:15%" aria-label="Open Exam countdown"><span class="sr-only">Exam countdown</span></button>
-<button type="button" class="hotspot" data-action="today" style="left:5%;top:44%;width:23%;height:14%" aria-label="Open Today's list"><span class="sr-only">Today's list</span></button>
-<button type="button" class="hotspot" data-action="study" style="left:2%;top:67%;width:42%;height:27%;z-index:4" aria-label="Open Study timer"><span class="sr-only">Study timer</span></button>
-<button type="button" class="hotspot" data-action="cal" style="left:27%;top:74%;width:14%;height:11%;z-index:5" aria-label="Open Calendar tab"><span class="sr-only">Calendar</span></button>
-<button type="button" class="hotspot" data-action="diary" style="left:71%;top:70%;width:24%;height:14%" aria-label="Open Diary tab"><span class="sr-only">Diary</span></button>
 </div>
 </div>
+<div class="home-bottom">
+<button type="button" id="first-hint" class="first-hint" hidden>Tap the glowing things to explore</button>
+<div class="word-pill"><b id="yr"></b><input id="word" aria-label="Your word for the year" placeholder="your word for the year"></div>
 </div>
-<div class="scene-dots" id="scene-dots" aria-label="Choose scene">
-<button type="button" data-slide="0" aria-current="true" aria-label="Greenhouse scene"></button>
-<button type="button" data-slide="1" aria-current="false" aria-label="Garden scene"></button>
-</div>
-<p id="petsay"></p>
-</div>
-<div class="card word-card"><h1 id="yr"></h1><input id="word" aria-label="Your word for the year" placeholder="your word for the year"></div>
 </section>
 <div id="sheet-bg" class="sheet-bg"></div>
 <div id="sheet-panel" class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
 <div class="sheet-handle"></div>
-<div class="sheet-head"><h2 id="sheet-title"></h2><button id="sheet-close" class="sheet-close" aria-label="Close panel">✕</button></div>
+<div class="sheet-head"><h2 id="sheet-title"></h2><button id="sheet-close" class="sheet-close" aria-label="Back to sanctuary">← Back to sanctuary</button></div>
 <div class="sheet-body" data-panel="exams">
 <div id="exams"></div>
 <div class="add"><input id="exname" placeholder="Exam name" aria-label="Exam name"></div>
@@ -294,15 +300,22 @@ nav button[aria-current=true]{background:var(--blue);border-color:var(--line);co
 <div class="sheet-body" data-panel="today">
 <div data-list="today" data-hint="One small thing"></div>
 </div>
+<div class="sheet-body" data-panel="help">
+<p id="count" style="margin-top:0"></p>
+<div id="guide-list" class="guide-list"></div>
+<div class="add" style="justify-content:space-between;margin-top:.7rem">
+<button type="button" id="guide-mem">Memories &amp; Backup</button>
+<button type="button" id="guide-out">Sign out</button>
 </div>
-<section id="goals"><div class="card"><h2>Things I’m growing</h2><p>Slide each goal as you move along.</p><div data-list="goals" data-hint="A goal for 2027" data-range></div></div></section>
-<section id="cal"><div class="card"><div class="add"><button id="prev" aria-label="Previous month">‹</button><h2 id="month" style="flex:1;text-align:center;margin:0"></h2><button id="next" aria-label="Next month">›</button></div>
+</div>
+</div>
+<section id="goals"><button type="button" class="back-btn" data-back>← Back to sanctuary</button><div class="card"><h2>Things I’m growing</h2><p>Slide each goal as you move along.</p><div data-list="goals" data-hint="A goal for 2027" data-range></div></div></section>
+<section id="cal"><button type="button" class="back-btn" data-back>← Back to sanctuary</button><div class="card"><div class="add"><button id="prev" aria-label="Previous month">‹</button><h2 id="month" style="flex:1;text-align:center;margin:0"></h2><button id="next" aria-label="Next month">›</button></div>
 <div class="grid" id="grid"></div></div><div class="card"><h2 id="picked"></h2><div id="events"></div></div></section>
-<section id="track"><div class="card"><h2>Little habits</h2><p>Tap the days you showed up this week.</p><div id="habits"></div></div><div class="card"><h2>Today’s weather inside</h2>
+<section id="track"><button type="button" class="back-btn" data-back>← Back to sanctuary</button><div class="card"><h2>Little habits</h2><p>Tap the days you showed up this week.</p><div id="habits"></div></div><div class="card"><h2>Today’s weather inside</h2>
 <select id="mood" aria-label="Today’s mood"><option value="">Pick one</option><option>☀️ Sunny</option><option>⛅ Okay</option><option>🌧️ Rainy</option><option>⛈️ Stormy</option></select></div></section>
 <section id="diary">
-<div class="sheet-diary-handle"></div>
-<div class="diary-sheet-bar"><h2 style="margin:0">Diary</h2><button id="diary-sheet-close" class="sheet-close" aria-label="Close diary">✕</button></div>
+<button type="button" class="back-btn" data-back>← Back to sanctuary</button>
 <div class="diary-page-head"><h2>Diary</h2><p style="margin-bottom:.7rem">One quiet page a day.</p></div>
 <div class="card diary-card">
 <div class="diary-bar"><button id="dprev" aria-label="Previous day">‹</button><input type="date" id="ddate" aria-label="Diary date"><button id="dnext" aria-label="Next day">›</button></div>
@@ -311,7 +324,7 @@ nav button[aria-current=true]{background:var(--blue);border-color:var(--line);co
 </div>
 <h2 style="margin-top:1.1rem">Past entries</h2><div id="dlist"></div>
 </section>
-<section id="mem"><div class="card"><h2>Someday list</h2><div data-list="bucket" data-hint="A place, a book, a dream"></div></div><div class="card"><h2>Keepsakes</h2><p>Moments worth holding on to.</p><div data-list="keep" data-hint="Something that happened"></div></div>
+<section id="mem"><button type="button" class="back-btn" data-back>← Back to sanctuary</button><div class="card"><h2>Someday list</h2><div data-list="bucket" data-hint="A place, a book, a dream"></div></div><div class="card"><h2>Keepsakes</h2><p>Moments worth holding on to.</p><div data-list="keep" data-hint="Something that happened"></div></div>
 <div class="card"><h2>Monthly reflection</h2>
 <div class="reflect">
 <select id="rmonth" aria-label="Reflection month"></select>
@@ -324,14 +337,6 @@ nav button[aria-current=true]{background:var(--blue);border-color:var(--line);co
 <div class="card"><h2>Backup</h2><div class="add"><button id="exp">Export backup</button><button id="out">Sign out</button></div>
 <label style="font-size:.88rem;color:var(--soft);display:block;margin-top:.4rem">Import a backup (replaces entries for the years and diary days in the file)<input type="file" id="imp" accept=".json" style="margin-top:.35rem"></label></div></section>
 </main>
-<nav hidden>
-<button data-tab="home" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2Q12 4.2 20 11.2"/><path d="M6.3 10.6V18.2Q6.3 19.6 7.8 19.6H16.2Q17.7 19.6 17.7 18.2V10.6"/><path d="M10.4 19.4V14.8Q12 13.4 13.6 14.8V19.4"/></svg><span>Home</span></button>
-<button data-tab="goals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V11"/><path d="M12 13Q6.2 12.6 5.6 7.2Q10.8 7 12 13Z"/><path d="M12 11.5Q17.8 11.2 18.4 5.8Q13.2 5.6 12 11.5Z"/><path d="M8.5 20Q12 18.8 15.5 20"/></svg><span>Goals</span></button>
-<button data-tab="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="6.2" width="15" height="13.5" rx="3.2"/><path d="M8.2 4.2V7.6M15.8 4.2V7.6M4.8 10.4H19.2"/><circle cx="9" cy="14.2" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="14.2" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="14.2" r=".9" fill="currentColor" stroke="none"/></svg><span>Calendar</span></button>
-<button data-tab="track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.4L14.2 9.1L19.3 9.7L15.5 13.2L16.5 18.3L12 15.8L7.5 18.3L8.5 13.2L4.7 9.7L9.8 9.1Z"/></svg><span>Habits</span></button>
-<button data-tab="diary"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.2" width="13" height="15.6" rx="2.6"/><path d="M9.6 4.4V19.6M4.8 8.4H7.2M4.8 12H7.2M4.8 15.6H7.2M12.4 9.2H16M12.4 12.6H15.2"/></svg><span>Diary</span></button>
-<button data-tab="mem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18.6C12 18.6 5.2 14.3 5.2 9.3C5.2 6.8 7.2 5.2 9.3 5.2C10.7 5.2 11.6 6 12 6.9C12.4 6 13.3 5.2 14.7 5.2C16.8 5.2 18.8 6.8 18.8 9.3C18.8 14.3 12 18.6 12 18.6Z"/></svg><span>Memories</span></button>
-</nav>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -412,16 +417,17 @@ $("#count").textContent=left>0?left+(left===1?" day":" days")+" until a new page
 function switchTab(tab){
   closeSheet();
   if(dDirty&&$("#dtext").value.trim())saveDiary(true);
+  $("main").classList.toggle("on-home",tab==="home");
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("show",s.id===tab));
-  document.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-current",x.dataset.tab===tab));
+  if(tab==="home")layoutMap();
   scrollTo(0,0);
 }
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>switchTab("home"));
 $("#yr").textContent=year;
 for(let y=2027;y<=thisYear+1;y++)$("#year").add(new Option(y+" planner",y,false,y===year));
 $("#year").onchange=e=>location.search="?y="+e.target.value;
 function render(){lists();cal();exams();study();pet();reflect();$("#word").value=D.word;$("#mood").value=D.mood[key(now)]||""}
-const show=on=>{$("main").hidden=$("nav").hidden=!on;$("#gate").hidden=on};
+const show=on=>{$("main").hidden=!on;$("#gate").hidden=on;if(on)layoutMap()};
 let stops=[];
 auth.onAuthStateChanged(user=>{
   stops.forEach(s=>s());stops=[];show(false);$("#in").hidden=!!user;
@@ -691,10 +697,10 @@ function sparkle(host){
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest&&e.target.closest("button");
-  if(!b||b.classList.contains("hotspot")||b.closest("#scene-dots"))return;
+  if(!b||b.classList.contains("help-btn"))return;
   b.classList.remove("bounce");void b.offsetWidth;b.classList.add("bounce");
 });
-const panelTitles={exams:"Exam countdown",study:"Study time",today:"Today, gently"};
+const panelTitles={exams:"Exam countdown",study:"Study time",today:"Today, gently",help:"Sanctuary guide"};
 function openSheet(name){
   closeSheet();
   $("#sheet-bg").classList.add("open");
@@ -709,28 +715,76 @@ function closeSheet(){
 $("#sheet-bg").onclick=closeSheet;
 $("#sheet-close").onclick=closeSheet;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
-document.querySelectorAll(".hotspot").forEach(h=>h.addEventListener("click",()=>{
-  h.classList.remove("touched");void h.offsetWidth;h.classList.add("touched");
-  setTimeout(()=>h.classList.remove("touched"),420);
-  const act=h.dataset.action;
-  setTimeout(()=>{
-    if(act==="diary"||act==="cal")switchTab(act);
-    else openSheet(act);
-  },90);
-}));
-const track=$("#scene-track"),dots=document.querySelectorAll("#scene-dots button");
-const setDot=i=>dots.forEach((d,n)=>d.setAttribute("aria-current",String(n===i)));
-if(track){
-  track.addEventListener("scroll",()=>{
-    const w=track.clientWidth||1;
-    setDot(Math.round(track.scrollLeft/w));
-  },{passive:true});
-  dots.forEach(d=>d.onclick=()=>{
-    const idx=+d.dataset.slide;
-    track.scrollTo({left:idx*track.clientWidth,behavior:"smooth"});
-    setDot(idx);
-  });
+
+// Draggable sanctuary map (clamped pan in all directions; drag never counts as tap)
+const vp=$("#map-viewport"),stage=$("#map-stage");
+let mapSize=820,panX=0,panY=0,dragActive=false,dragMoved=false,dragId=null,startX=0,startY=0,baseX=0,baseY=0,initedPan=false;
+function clampPan(x,y){
+  const vw=vp?.clientWidth||360,vh=vp?.clientHeight||640;
+  return [Math.min(0,Math.max(vw-mapSize,x)),Math.min(0,Math.max(vh-mapSize,y))];
 }
+function applyPan(){if(stage)stage.style.transform=`translate3d(${panX}px,${panY}px,0)`}
+function layoutMap(){
+  if(!vp||!stage)return;
+  const vw=vp.clientWidth||360,vh=vp.clientHeight||640;
+  mapSize=Math.max(vw*1.9,vh*1.25,860);
+  stage.style.width=mapSize+"px";stage.style.height=mapSize+"px";
+  if(!initedPan&&vp.clientWidth>0){initedPan=true;panX=(vw-mapSize)*0.5;panY=(vh-mapSize)*0.44}
+  [panX,panY]=clampPan(panX,panY);applyPan();
+}
+if(vp){
+  vp.addEventListener("pointerdown",e=>{
+    if(e.button&&e.button!==0)return;
+    dragActive=true;dragMoved=false;dragId=e.pointerId;
+    startX=e.clientX;startY=e.clientY;baseX=panX;baseY=panY;
+  });
+  vp.addEventListener("pointermove",e=>{
+    if(!dragActive||e.pointerId!==dragId)return;
+    const dx=e.clientX-startX,dy=e.clientY-startY;
+    if(!dragMoved&&Math.hypot(dx,dy)>6){
+      dragMoved=true;vp.classList.add("dragging");
+      try{vp.setPointerCapture(dragId)}catch(err){}
+    }
+    if(dragMoved){[panX,panY]=clampPan(baseX+dx,baseY+dy);applyPan()}
+  });
+  const endDrag=()=>{dragActive=false;dragId=null;vp.classList.remove("dragging");setTimeout(()=>{dragMoved=false},0)};
+  vp.addEventListener("pointerup",endDrag);
+  vp.addEventListener("pointercancel",endDrag);
+  window.addEventListener("resize",layoutMap);
+  layoutMap();
+}
+
+// First-visit hint + Help guide
+const hintEl=$("#first-hint");
+const hideHint=()=>{if(hintEl)hintEl.hidden=true;try{localStorage.setItem("sanctuaryHintSeen","1")}catch(e){}};
+try{if(!localStorage.getItem("sanctuaryHintSeen")&&hintEl)hintEl.hidden=false}catch(e){}
+if(hintEl)hintEl.onclick=hideHint;
+
+function triggerAction(act){
+  hideHint();
+  if(act==="diary"||act==="cal"||act==="goals"||act==="track"||act==="mem")switchTab(act);
+  else openSheet(act);
+}
+const guideBox=$("#guide-list");
+document.querySelectorAll(".map-obj").forEach(obj=>{
+  if(guideBox){
+    const item=el("button",{type:"button",className:"guide-item",onclick:()=>triggerAction(obj.dataset.action)});
+    item.append(el("b",{textContent:obj.dataset.name}),el("small",{textContent:obj.dataset.desc}));
+    guideBox.append(item);
+  }
+  const run=()=>{
+    if(dragMoved)return;
+    obj.classList.remove("touched");void obj.offsetWidth;obj.classList.add("touched");
+    setTimeout(()=>obj.classList.remove("touched"),420);
+    setTimeout(()=>triggerAction(obj.dataset.action),90);
+  };
+  obj.addEventListener("click",run);
+  obj.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();run()}});
+});
+$("#help-btn").onclick=()=>openSheet("help");
+$("#guide-mem").onclick=()=>triggerAction("mem");
+$("#guide-out").onclick=()=>$("#out").click();
+
 function catMood(){
   const reading=!!started,h=new Date().getHours(),asleep=!reading&&(h>=20||h<6);
   const label=reading?"Your cat is keeping you company while you study":asleep?"Your cat is sleeping":"Your cat is awake";
@@ -742,7 +796,7 @@ function catMood(){
 }
 catMood();setInterval(catMood,60000);
 document.querySelectorAll(".scene-cat").forEach(c=>{
-  c.onclick=()=>{c.classList.remove("hop");void c.offsetWidth;c.classList.add("hop")};
+  c.onclick=()=>{if(dragMoved)return;c.classList.remove("hop");void c.offsetWidth;c.classList.add("hop")};
   c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();c.onclick()}};
 });
 </script></body></html>
